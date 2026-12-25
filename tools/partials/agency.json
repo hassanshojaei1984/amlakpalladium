@@ -1,0 +1,90 @@
+{
+ "@type": "RealEstateAgent",
+ "@id": "https://www.amlakpalladium.ir/#agency",
+ "name": "املاک پالادیوم",
+ "alternateName": [
+  "PALLADIUM REAL ESTATE",
+  "املاک پالادیم"
+ ],
+ "url": "https://www.amlakpalladium.ir/",
+ "logo": "https://www.amlakpalladium.ir/assets/logo.webp",
+ "image": "https://www.amlakpalladium.ir/assets/logo.webp",
+ "telephone": [
+  "+989999959369",
+  "+989999959370"
+ ],
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "بزرگراه آیت‌الله رئیسی، خیابان شهید خسرو آزادی، ساختمان هوم مهر ۲، طبقه همکف",
+  "addressLocality": "شیراز",
+  "addressRegion": "فارس",
+  "postalCode": "7188343725",
+  "addressCountry": "IR"
+ },
+ "geo": {
+  "@type": "GeoCoordinates",
+  "latitude": 29.717278,
+  "longitude": 52.431564
+ },
+ "areaServed": [
+  {
+   "@type": "AdministrativeArea",
+   "name": "منطقه ۱۰ شهرداری شیراز"
+  },
+  {
+   "@type": "Place",
+   "name": "شهرک شهید بهشتی، شیراز"
+  },
+  {
+   "@type": "City",
+   "name": "شیراز"
+  }
+ ],
+ "openingHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": [
+    "Saturday",
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday"
+   ],
+   "opens": "09:30",
+   "closes": "13:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": [
+    "Saturday",
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday"
+   ],
+   "opens": "16:00",
+   "closes": "21:00"
+  }
+ ],
+ "sameAs": [
+  "https://divar.ir/pro/LlNQEiuJ",
+  "https://www.instagram.com/amlakpalladium_ir/",
+  "https://www.facebook.com/amlakpalladium_ir",
+  "https://www.threads.net/@amlakpalladium_ir",
+  "https://www.linkedin.com/company/amlakpalladium",
+  "https://t.me/amlakpalladium_ir",
+  "https://t.me/amlakpalladium",
+  "https://ble.ir/amlakpalladium",
+  "https://eitaa.com/amlakpalladium_ir",
+  "https://rubika.ir/amlakpalladium_ir",
+  "https://splus.ir/amlakpalladium_ir",
+  "https://igap.net/amlakpalladium_ir",
+  "https://neshan.org/maps/places/3995bb5ef170cc02e0708ab1fdfa1d67#c29.717-52.432-15z-0p",
+  "https://balad.ir/p/%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85-shiraz_estate-agency-POvU0VXIUqjbKO",
+  "https://behtarino.com/p/rtqrrgwphi~%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85",
+  "https://avval.ir/profile/gehgd/%D8%A2%DA%98%D8%A7%D9%86%D8%B3-%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85",
+  "https://bilbooard.ir/shiraz/b/palladium-real-estate"
+ ]
+}

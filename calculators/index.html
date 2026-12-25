@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سامانه تحلیل اقتصادی پروژه ساختمانی | پالادیوم</title>
+<link rel="canonical" href="https://www.amlakpalladium.ir/calculators/">
+<meta name="theme-color" content="#f4f7fb">
+<link rel="icon" type="image/webp" href="/assets/logo.webp">
+<link rel="stylesheet" href="/styles.css?v=20261227">
+<style>
+:root{color-scheme:light;--navy:#14243a;--gold:#a98543;--bg:#f3f5f8;--surface:#fff;--surface-2:#f7f9fb;--line:#dce2e9;--text:#172334;--muted:#64748b;--green:#16734a;--red:#b42318;--input:#fff;--shadow:0 8px 24px rgba(20,36,58,.06)}
+:root[data-theme="dark"]{color-scheme:dark;--navy:#d9e5f3;--gold:#d1ad69;--bg:#101923;--surface:#182535;--surface-2:#213247;--line:#34465b;--text:#edf3fa;--muted:#a9b8c9;--green:#69d49b;--red:#ff8580;--input:#142131;--shadow:0 8px 24px rgba(0,0,0,.18)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.8 Tahoma,Arial,sans-serif}.wrap{max-width:1200px;margin:auto;padding:18px}.top{background:linear-gradient(120deg,#14243a,#263e5c);color:#fff;padding:24px;border-radius:16px}.top h1{margin:0 0 6px;font-size:1.45rem}.top p{margin:0;color:#d8e1ed}.tag{display:inline-block;border:1px solid #8292a6;border-radius:99px;padding:2px 10px;font-size:12px;margin-top:10px}.calc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.calc-tabs button,.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:9px 14px;border-radius:9px;font:inherit;font-weight:bold;cursor:pointer}.calc-tabs button.active,.btn.primary{background:var(--navy);color:white;border-color:var(--navy)}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.8fr);gap:16px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:18px;margin-bottom:14px}.panel h2{font-size:1.08rem;margin:0 0 12px;color:var(--navy)}.panel h3{font-size:.95rem;margin:18px 0 8px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;font-size:.83rem;font-weight:bold;margin-bottom:4px}.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--input);color:var(--text);min-width:0}.field small,.help{display:block;color:var(--muted);font-size:.75rem;margin-top:3px}.section{display:none}.section.active{display:block}.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi{background:var(--surface-2);border:1px solid var(--line);padding:12px;border-radius:10px}.kpi small{display:block;color:var(--muted);font-size:.75rem}.kpi strong{display:block;font-size:1.05rem;overflow-wrap:anywhere}.positive{color:var(--green)}.negative{color:var(--red)}.result-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.86rem}.result-line strong{text-align:left}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.notice{background:#fff8e8;border-right:4px solid var(--gold);padding:10px 12px;border-radius:8px;font-size:.82rem;margin:12px 0}.good{background:#edf8f1;border-right-color:var(--green)}.bad{background:#fff0ef;border-right-color:var(--red)}table{width:100%;border-collapse:collapse;font-size:.82rem}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right}th{background:var(--surface-2)}.muted{color:var(--muted)}.hidden{display:none!important}.footer{color:var(--muted);font-size:.75rem;text-align:center;padding:20px}.report-only{display:none}#validation{color:var(--red);font-size:.82rem}.bar{height:10px;background:var(--surface-2);border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:var(--gold);width:0}.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.scenario{padding:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px}.scenario b{display:block;font-size:.78rem}.scenario strong{font-size:.9rem}
+
+.top{position:relative;box-shadow:var(--shadow)}.top-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.theme-toggle{border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.10);color:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-weight:700;cursor:pointer;min-height:42px}.theme-toggle:focus-visible,.btn:focus-visible,.calc-tabs button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.calc-tabs{overflow-x:auto;flex-wrap:nowrap;padding:2px 1px 8px;scrollbar-width:thin;scroll-snap-type:x proximity}.calc-tabs button{white-space:nowrap;flex:0 0 auto;scroll-snap-align:start;min-height:44px}.calc-tabs button.active,.btn.primary{background:#14243a;color:#fff;border-color:#14243a}:root[data-theme="dark"] .calc-tabs button.active,:root[data-theme="dark"] .btn.primary{background:#d1ad69;color:#14243a;border-color:#d1ad69}.section .panel{scroll-margin-top:12px}table{min-width:760px}#controlTable{min-width:850px}.table-scroll{width:100%;overflow-x:auto;overscroll-behavior-inline:contain;border:1px solid var(--line);border-radius:10px}#boqTable input,#controlTable input{background:var(--input);color:var(--text);border-color:var(--line)}.notice{background:color-mix(in srgb,var(--gold) 12%,var(--surface));border-right-color:var(--gold);color:var(--text)}.notice.good{background:color-mix(in srgb,var(--green) 12%,var(--surface));border-right-color:var(--green)}.notice.bad{background:color-mix(in srgb,var(--red) 10%,var(--surface));border-right-color:var(--red)}.layout aside{min-width:0}.skip-link{position:absolute;top:-60px;right:12px;background:var(--surface);color:var(--text);padding:8px 12px;z-index:20;border-radius:8px}.skip-link:focus{top:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.layout aside{order:-1}.layout main{order:1}.layout aside .panel:first-child{position:relative}.layout aside .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.layout aside .actions .btn{width:100%;min-height:46px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wrap{padding:9px}.top{padding:15px;border-radius:12px}.top h1{font-size:1.12rem}.top p{font-size:.82rem}.top-tools{align-items:flex-start}.theme-toggle{font-size:.8rem;padding:7px 10px}.calc-tabs{margin:12px 0}.calc-tabs button{font-size:.8rem;padding:8px 11px}.panel{padding:13px;border-radius:11px}.fields{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:9px}.kpi strong{font-size:.92rem}.scenario-grid{grid-template-columns:1fr}.layout aside .actions{grid-template-columns:repeat(2,minmax(0,1fr))}.result-line{align-items:flex-start}.result-line strong{max-width:58%;overflow-wrap:anywhere}.table-scroll{margin-inline:-2px;width:calc(100% + 4px)}}
+@media(prefers-reduced-motion:no-preference){.panel,.btn,.calc-tabs button{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}.btn:hover,.calc-tabs button:hover{box-shadow:0 3px 10px rgba(20,36,58,.10)}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}}@media(max-width:520px){.wrap{padding:10px}.fields{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.scenario-grid{grid-template-columns:1fr}.top{padding:18px}.top h1{font-size:1.2rem}}
+@media print{@page{size:A4;margin:12mm}body{background:white;font-size:10pt;color:#111}.wrap{max-width:none;padding:0}.top{background:white!important;color:#111;border:0;border-bottom:2px solid #222;border-radius:0;padding:0 0 10px}.top p{color:#333}.tag,.nav,.actions,.no-print,.footer{display:none!important}.layout{display:block}.panel{border:1px solid #aaa;box-shadow:none;break-inside:avoid;padding:10px;margin:8px 0}.section{display:block!important}.section>.panel{display:block}.report-only{display:block}.kpi{break-inside:avoid}.kpi strong{font-size:10pt}.field input,.field select{border:0;padding:2px}.fields{gap:4px}.result-line{padding:3px 0}.print-break{break-before:page}.notice{border:1px solid #aaa;background:white}.scenario-grid{grid-template-columns:repeat(3,1fr)} }
+
+#boqTable input,#controlTable input{width:120px;min-width:100px;padding:7px;border:1px solid #cbd5e1;border-radius:6px;font:inherit}
+#boqTable .desc{width:190px;min-width:170px}#boqTable .unit{width:75px;min-width:65px}
+#boqTable td,#controlTable td{vertical-align:middle}
+@media print{#boqTable input,#controlTable input{border:0;padding:0;width:auto;min-width:0}#boqTable th:last-child,#boqTable td:last-child{display:none}.table-scroll{overflow:visible!important;border:0}.table-scroll table{min-width:0!important;width:100%;font-size:7.5pt;table-layout:auto}.table-scroll th,.table-scroll td{padding:3px;white-space:normal;overflow-wrap:anywhere}.report-only table{width:100%;min-width:0!important;font-size:8pt;table-layout:fixed}.report-only th,.report-only td{padding:4px;overflow-wrap:anywhere}.report-only h2{font-size:12pt;border-bottom:1px solid #888;padding-bottom:4px;margin-top:14px}.report-only{break-inside:auto}.report-only tr{break-inside:avoid}}
+.mode-switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 8px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:11px}.mode-switch strong{font-size:.88rem}.mode-switch .help{margin:0}.mode-switch .btn{background:var(--surface-2);color:var(--text);border-color:var(--line)}.mode-switch .btn.primary,.mode-switch .btn.mode-active,.mode-switch .btn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data-theme="dark"] .mode-switch .btn[aria-pressed="true"]{background:var(--gold);color:#14243a;border-color:var(--gold)}.simple-mode .advanced-field,.simple-mode .advanced-content,.simple-mode [data-tab="boq"],.simple-mode [data-tab="finance"],.simple-mode [data-tab="cashflow"]{display:none!important}.simple-mode #boq,.simple-mode #finance,.simple-mode #cashflow{display:none!important}@media(max-width:520px){.mode-switch{align-items:stretch}.mode-switch strong,.mode-switch .help{width:100%}.mode-switch .btn{flex:1}}
+
+/* v2.1 responsive BOQ, validation and numeric/date inputs */
+.field input.is-invalid,#boqTable input.is-invalid,#controlTable input.is-invalid{border:2px solid var(--red)!important;background:color-mix(in srgb,var(--red) 9%,var(--input))!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 13%,transparent)}
+.validation-panel{border:1px solid var(--red);border-right:4px solid var(--red);border-radius:10px;padding:12px;margin:12px 0;background:color-mix(in srgb,var(--red) 8%,var(--surface));color:var(--text)}
+.validation-panel strong{display:block;margin-bottom:6px;color:var(--red)}
+.validation-panel ul{margin:0;padding:0 20px 0 0}.validation-panel li{margin:5px 0}
+.validation-panel button{border:0;background:none;color:var(--red);font:inherit;text-decoration:underline;text-align:right;cursor:pointer;padding:2px}
+#boqTable input,#controlTable input{max-width:100%;min-height:42px}
+.jalali-date{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:680px){
+ #boqTable,#controlTable{min-width:0;width:100%;border:0}
+ #boqTable thead,#controlTable thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ #boqTable tbody,#controlTable tbody{display:grid;gap:12px}
+ #boqTable tr,#controlTable tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+ #boqTable td,#controlTable td{display:flex;flex-direction:column;gap:4px;padding:0;border:0;min-width:0;font-size:.78rem;overflow-wrap:anywhere}
+ #boqTable td::before,#controlTable td::before{content:attr(data-label);font-weight:700;color:var(--muted);font-size:.72rem}
+ #boqTable td:first-child,#controlTable td:first-child{grid-column:1/-1}
+ #boqTable td:nth-last-child(2){grid-column:1/-1;background:var(--surface-2);padding:7px;border-radius:7px}
+ #boqTable input,#controlTable input,#boqTable .desc,#boqTable .unit{width:100%;min-width:0;max-width:100%;}
+ #boqTable td:last-child{grid-column:1/-1;align-items:flex-end}
+ #controlTable td:nth-child(6),#controlTable td:nth-child(7),#controlTable td:nth-child(8){background:var(--surface-2);padding:6px;border-radius:7px}
+ .table-scroll{overflow:visible;border:0}
+}
+@media(max-width:390px){#boqTable tr,#controlTable tr{grid-template-columns:1fr}#boqTable td:first-child,#controlTable td:first-child,#boqTable td:nth-last-child(2),#boqTable td:last-child{grid-column:1}}
+
+
+/* نسخه ۲.۲: بهینه‌سازی اختصاصی موبایل برای جریان نقدی و تحلیل سناریو */
+#cashflow,#results{min-width:0;}
+#cashflow .panel,#results .panel{min-width:0;}
+#cashflow .field,#results .field{min-width:0;}
+#cashflow textarea{display:block;width:100%;max-width:100%;min-width:0;resize:vertical;line-height:1.7;overflow-wrap:anywhere;}
+#cashflow .fields{grid-template-columns:repeat(2,minmax(0,1fr));}
+#cashflowKpis,#equityAnalysis{grid-template-columns:repeat(2,minmax(0,1fr));}
+#cashflow .table-scroll{max-width:100%;}
+#cashflowTable{min-width:1180px;}
+#results #costTable table{min-width:0;width:100%;}
+#results #costTable th,#results #costTable td{overflow-wrap:anywhere;}
+#scenarios{grid-template-columns:repeat(3,minmax(0,1fr));}
+#scenarios .scenario{min-width:0;overflow-wrap:anywhere;}
+@media(max-width:680px){
+ #cashflow .fields{grid-template-columns:1fr;gap:9px;}
+ #cashflow .field input,#cashflow textarea{font-size:16px;min-height:46px;}
+ #cashflow .field textarea{min-height:116px;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--input);color:var(--text);}
+ #cashflowKpis,#equityAnalysis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+ #cashflowKpis .kpi,#equityAnalysis .kpi{padding:9px;min-width:0;}
+ #cashflowKpis .kpi small,#equityAnalysis .kpi small{font-size:.7rem;line-height:1.5;}
+ #cashflowKpis .kpi strong,#equityAnalysis .kpi strong{font-size:.82rem;line-height:1.55;overflow-wrap:anywhere;}
+ #cashflow .table-scroll{overflow:visible;border:0;margin:0;width:100%;}
+ #cashflowTable{min-width:0;width:100%;border-collapse:separate;border-spacing:0 10px;font-size:.82rem;}
+ #cashflowTable thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+ #cashflowTable tbody{display:grid;gap:10px;}
+ #cashflowTable tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:11px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-width:0;}
+ #cashflowTable td{display:flex;flex-direction:column;gap:3px;min-width:0;padding:6px 7px;border:0;border-radius:7px;background:var(--surface-2);font-size:.78rem;overflow-wrap:anywhere;}
+ #cashflowTable td::before{content:attr(data-label);font-size:.68rem;color:var(--muted);font-weight:700;}
+ #cashflowTable td:first-child{grid-column:1/-1;background:color-mix(in srgb,var(--gold) 13%,var(--surface));font-weight:700;}
+ #results #costTable{width:100%;overflow:visible;}
+ #results #costTable table{display:block;min-width:0;width:100%;}
+ #results #costTable thead{display:none;}
+ #results #costTable tbody{display:grid;gap:8px;}
+ #results #costTable tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);}
+ #results #costTable td{display:flex;flex-direction:column;min-width:0;padding:5px;border:0;background:var(--surface-2);border-radius:6px;overflow-wrap:anywhere;font-size:.78rem;}
+ #results #costTable td::before{content:attr(data-label);font-size:.68rem;color:var(--muted);font-weight:700;}
+ #results #costTable td:first-child{grid-column:1/-1;font-weight:700;background:color-mix(in srgb,var(--gold) 12%,var(--surface));}
+ #scenarios{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+ #scenarios .scenario{padding:10px;}
+ #scenarios .scenario strong{display:block;overflow-wrap:anywhere;font-size:.85rem;}
+}
+@media(max-width:390px){
+ #cashflowKpis,#equityAnalysis{grid-template-columns:1fr 1fr;}
+ #cashflowTable tr{grid-template-columns:1fr;}
+ #cashflowTable td:first-child{grid-column:1;}
+ #results #costTable tr{grid-template-columns:1fr 1fr;}
+ #scenarios{grid-template-columns:1fr;}
+}
+@media print{
+ #cashflow .table-scroll{overflow:visible!important;}
+ #cashflowTable{min-width:0!important;width:100%;font-size:6.5pt;table-layout:fixed;border-collapse:collapse;}
+ #cashflowTable thead{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal;}
+ #cashflowTable tbody{display:table-row-group;}
+ #cashflowTable tr{display:table-row;box-shadow:none;border:0;padding:0;}
+ #cashflowTable th,#cashflowTable td{display:table-cell;padding:2px;overflow-wrap:anywhere;background:white!important;color:#111!important;}
+ #cashflowTable td::before{display:none;}
+ #results #costTable table{display:table;}
+ #results #costTable thead{display:table-header-group;}
+ #results #costTable tbody{display:table-row-group;}
+ #results #costTable tr{display:table-row;border:0;padding:0;}
+ #results #costTable td{display:table-cell;background:white!important;color:#111!important;}
+}
+
+
+/* v2.10 — shared Palladium site shell for the construction calculator */
+.calculator-main{background:var(--paper);color:var(--text,var(--ink));min-height:55vh;padding-block:22px 36px}
+.calculator-main .wrap{max-width:1200px;margin-inline:auto}
+.calculator-main .calc-tabs{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin:16px 0;padding:3px 2px 9px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.calculator-main .calc-tabs button{white-space:nowrap;flex:0 0 auto;scroll-snap-align:start;min-height:44px}
+.calculator-main .top{margin-top:0}
+.calculator-main .skip-link{z-index:1000}
+.calculator-main .calculator-skip{position:absolute;top:-70px;right:12px}
+.calculator-main .calculator-skip:focus{top:12px}
+:root[data-theme="dark"] .calculator-main{background:var(--paper);color:var(--text)}
+:root[data-theme="dark"] .calculator-main .panel,:root[data-theme="dark"] .calculator-main .mode-switch,:root[data-theme="dark"] .calculator-main .kpi{background:var(--surface);color:var(--text);border-color:var(--line)}
+:root[data-theme="dark"] .calculator-main .calc-tabs button{background:var(--surface-2);color:var(--text);border-color:var(--line)}
+:root[data-theme="dark"] .calculator-main .calc-tabs button.active{background:#d1ad69;color:#14243a;border-color:#d1ad69}
+:root[data-theme="dark"] .calculator-main .mode-switch .btn[aria-pressed="true"]{background:#d1ad69!important;color:#14243a!important;border-color:#d1ad69!important}
+:root[data-theme="light"] .calculator-main .calc-tabs button.active{background:#14243a;color:#fff;border-color:#14243a}
+.site-header .header-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.site-header .menu-toggle{cursor:pointer}
+@media(max-width:700px){.calculator-main{padding-block:12px 24px}.calculator-main .wrap{padding:9px}.calculator-main .top{margin-inline:0}.site-header .header-tools{gap:6px}}
+@media print{.calculator-main{padding:0}.site-header,.site-footer,.mobile-cta{display:none!important}}
+
+</style>
+<link rel="stylesheet" href="/theme.css?v=20261227">
+<script src="/theme.js?v=20261227"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-current="page" aria-label="صفحه اصلی املاک پالادیوم">
+      <img src="/assets/logo.webp" alt="نشان تجاری املاک پالادیوم" width="46" height="46" />
+      <span class="brand-copy">
+        <strong>املاک پالادیوم</strong>
+        <small>PALLADIUM REAL ESTATE</small>
+      </span>
+    </a>
+    <nav class="nav" id="primary-nav" aria-label="منوی اصلی">
+      <a href="/">خانه</a>
+      <a href="/listings/">فایل‌ها</a>
+      <a href="/region-10/">منطقه ۱۰</a>
+      <a href="/maps/">نقشه‌ها</a>
+      <a href="/services/">خدمات</a>
+      <a href="/guides/">راهنماها</a>
+      <a href="/calculators/" aria-current="page">ماشین‌حساب</a>
+      <a href="/request/">ثبت درخواست</a>
+      <a href="/contact/">تماس</a>
+    </nav>
+    <div class="header-tools"><button class="search-toggle" type="button" data-search-open="" aria-label="جستجو در همه مطالب سایت" data-track-event="search_button" data-track-label="header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>جستجو</span><kbd>/</kbd></button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">فهرست</button></div>
+  </div>
+</header>
+<div id="main" class="calculator-main">
+<a class="skip-link calculator-skip" href="#project">پرش به محتوای محاسبه</a>
+<div class="wrap">
+<header class="top"><div class="top-tools"><div><h1>سامانه تحلیل فنی و اقتصادی پروژه ساختمانی</h1><p>ویژه سازندگان، سرمایه‌گذاران، مهندسان، پیمانکاران و مالکان | املاک پالادیوم</p><span class="tag">سامانه تخصصی ساخت‌وساز پالادیوم · یکپارچه با وب‌سایت</span></div></div></header>
+<div class="actions no-print" style="margin:10px 0"><a class="btn" href="contractor/index.html">مدیریت قرارداد و صورت‌وضعیت پیمانکار ←</a></div>
+<div class="mode-switch no-print" role="group" aria-label="سطح جزئیات محاسبه"><strong>سطح محاسبه:</strong><button type="button" class="btn" id="simpleMode" aria-pressed="false" data-selected="false">سریع</button><button type="button" class="btn" id="proMode" aria-pressed="true" data-selected="true">حرفه‌ای</button><span class="help" id="modeDescription">تمام ورودی‌ها و ابزارهای تخصصی فعال هستند.</span></div>
+<div class="notice" id="simpleAssumptions" hidden>در حالت سریع، برای جلوگیری از اثرگذاری پنهان ورودی‌های تخصصی، محاسبه با مفروضات ساده‌شده انجام می‌شود: سطح اشغال ۶۰٪، ۵ طبقه روی زمین، یک زیرزمین، ضریب مفید ۸۲٪، هزینه‌های غیرمستقیم صفر، ذخیره ۱۰٪، تورم صفر، مدت ساخت ۱۸ ماه، بدون تسهیلات، بدون کاربری تجاری و بدون مالیات/بازاریابی/پیش‌فروش. این مفروضات در گزارش چاپی نیز درج می‌شوند. مقادیر تخصصی واردشده حذف یا بازنویسی نمی‌شوند.</div>
+<div class="calc-tabs no-print" id="tabs"><button class="active" data-tab="project">۱. مشخصات و زمین</button><button data-tab="cost">۲. هزینه ساخت</button><button data-tab="boq">۳. متره و کنترل هزینه</button><button data-tab="income">۴. درآمد و فروش</button><button data-tab="finance">۵. تأمین مالی</button><button data-tab="cashflow">۶. جریان نقدی</button><button data-tab="results">۷. تحلیل و سناریو</button></div>
+<div class="layout"><main>
+<section class="section active" id="project"><div class="panel"><h2>مشخصات پایه پروژه</h2><div class="fields">
+<div class="field"><label>نام پروژه</label><input id="name" placeholder="مثلاً پروژه بهارستان"></div><div class="field"><label>نشانی / محله</label><input id="address" placeholder="شهر، منطقه، محله"></div>
+<div class="field"><label>نام سازنده / مالک</label><input id="owner" placeholder="اختیاری"></div><div class="field"><label>تاریخ مبنای برآورد</label><input id="date" type="text" class="jalali-date" inputmode="numeric" placeholder="۱۴۰۵/۰۱/۰۱" autocomplete="off"></div>
+<div class="field"><label>مساحت زمین (مترمربع)</label><input id="landArea" type="number" min="0" step="0.01" value=""></div><div class="field"><label>سطح اشغال هر طبقه (%)</label><input id="coverage" type="number" min="0" max="100" step="0.1" value="60"></div>
+<div class="field"><label>تراکم مجاز روی زمین (%)</label><input id="density" type="number" min="0" max="1000" step="1" value="300"><small>در این نسخه: مجموع زیربنای طبقات روی زمین ÷ مساحت زمین.</small></div><div class="field"><label>تعداد طبقات روی زمین</label><input id="floors" type="number" min="0" step="1" value="5"></div>
+<div class="field"><label>تعداد طبقات زیرزمین</label><input id="basements" type="number" min="0" step="1" value="1"></div><div class="field"><label>ضریب مفید / قابل فروش (%)</label><input id="sellableRatio" type="number" min="0" max="100" step="0.1" value="82"><small>نسبت سطح قابل فروش به زیربنای ناخالص روی زمین؛ پارکینگ جداگانه محاسبه نشده است.</small></div>
+<div class="field"><label>قیمت کل زمین (تومان)</label><input id="landPrice" type="number" min="0" step="1000000" value=""></div><div class="field"><label>هزینه‌های تملک و انتقال زمین (تومان)</label><input id="acquisition" type="number" min="0" step="1000000" value="0"></div>
+</div><div class="notice">تراکم، سطح اشغال، تعداد طبقات و سطح قابل فروش باید با پروانه، ضوابط شهرسازی و نقشه مصوب کنترل شوند. این ابزار جایگزین استعلام شهرداری یا بررسی سند و نقشه نیست.</div></div></section>
+<section class="section" id="cost"><div class="panel"><h2>برآورد هزینه‌های ساخت</h2><p class="help">هزینه‌ها را به تومان وارد کنید. اگر برآورد مرحله‌ای دارید، ارقام هر مرحله را وارد کنید؛ در غیر این صورت هزینه کل ساخت به ازای هر مترمربع ملاک قرار می‌گیرد.</p><h3>روش برآورد</h3><div class="fields"><div class="field"><label>روش محاسبه هزینه مستقیم</label><select id="costMode"><option value="unit">هزینه واحد سطح</option><option value="stages">برآورد مرحله‌ای</option><option value="boq">جمع متره تفصیلی</option></select></div><div class="field"><label>هزینه مستقیم هر مترمربع زیربنای ناخالص (تومان)</label><input id="unitCost" type="number" min="0" step="100000" value="25000000"></div></div>
+<h3>برآورد مرحله‌ای (تومان)</h3><div class="fields"><div class="field"><label>اسکلت و سازه</label><input id="structure" type="number" min="0" value="0"></div><div class="field"><label>سفت‌کاری و دیوارچینی</label><input id="masonry" type="number" min="0" value="0"></div><div class="field"><label>تأسیسات مکانیکی و برقی</label><input id="mep" type="number" min="0" value="0"></div><div class="field"><label>نازک‌کاری و نما</label><input id="finish" type="number" min="0" value="0"></div><div class="field"><label>آسانسور، تجهیزات و محوطه</label><input id="equipment" type="number" min="0" value="0"></div><div class="field"><label>تخریب، گودبرداری و پایدارسازی</label><input id="excavation" type="number" min="0" value="0"></div></div>
+<h3>هزینه‌های غیرمستقیم و ریسک</h3><div class="fields"><div class="field"><label>عوارض، پروانه و مجوزها (تومان)</label><input id="permit" type="number" min="0" value="0"></div><div class="field"><label>طراحی، نظارت و آزمایشگاه (تومان)</label><input id="design" type="number" min="0" value="0"></div><div class="field"><label>انشعابات و تفکیک (تومان)</label><input id="utilities" type="number" min="0" value="0"></div><div class="field"><label>بیمه، مالیات و هزینه‌های قانونی (تومان)</label><input id="legal" type="number" min="0" value="0"></div><div class="field"><label>مدیریت، اداری و تجهیز کارگاه (تومان)</label><input id="management" type="number" min="0" value="0"></div><div class="field"><label>هزینه پیش‌بینی‌نشده (%)</label><input id="contingency" type="number" min="0" max="100" step="0.1" value="10"></div><div class="field"><label>افزایش متوسط ماهانه هزینه (%)</label><input id="inflation" type="number" min="0" max="30" step="0.1" value="2"></div><div class="field"><label>مدت ساخت (ماه)</label><input id="duration" type="number" min="1" step="1" value="18"></div></div>
+<div class="notice">در این نسخه، تورم ماهانه به‌صورت مرکب و با میانگین زمان پرداخت در نیمه دوره اعمال می‌شود؛ این تقریب است، نه برنامه زمان‌بندی واقعی خرید و پرداخت. برای برآورد دقیق باید ریزمتره، فهرست‌بها، مشخصات فنی، پرت، حمل، دستمزد و زمان‌بندی منابع وارد شوند.</div></div></section>
+
+<section class="section" id="boq">
+ <div class="panel">
+  <h2>متره، برآورد ریزمقادیر و کنترل هزینه</h2>
+  <p class="help">برای هر ردیف، مقدار، پرت، بهای واحد و هزینه‌های جانبی را وارد کنید. جمع ردیف از حاصل مقدار قابل پرداخت × بهای واحد به‌علاوه دستمزد، ماشین‌آلات و حمل محاسبه می‌شود. مقادیر و نرخ‌ها باید از نقشه، مشخصات فنی، استعلام یا فهرست‌بهای معتبر استخراج شوند.</p>
+  <div class="notice">این ماژول بانک قیمت خودکار یا فهرست‌بهای رسمی ندارد. نرخ‌ها را با تاریخ مبنا و منبع واقعی خودتان وارد کنید. مقادیر نمونه‌ای که اضافه می‌کنید، تا زمان تکمیل اطلاعات در جمع برآورد منظور نمی‌شوند.</div>
+  <div class="actions no-print">
+   <button class="btn primary" id="addBoq">افزودن ردیف متره</button>
+   <button class="btn" id="addBoqTemplate">افزودن سرفصل‌های متداول</button>
+   <button class="btn" id="clearBoq">پاک‌کردن جدول</button>
+  </div>
+  <div class="fields">
+   <div class="field"><label>تاریخ مبنای نرخ‌ها</label><input id="boqRateDate" type="text" class="jalali-date" inputmode="numeric" placeholder="۱۴۰۵/۰۱/۰۱" autocomplete="off"></div>
+   <div class="field"><label>منبع نرخ / توضیحات</label><input id="boqRateSource" placeholder="مثلاً استعلام تأمین‌کننده، فهرست‌بها و سال"></div>
+  </div>
+  <div class="table-scroll" role="region" aria-label="جدول متره؛ برای مشاهده ستون‌های بیشتر افقی پیمایش کنید" tabindex="0">
+   <table id="boqTable">
+    <thead><tr><th>ردیف / شرح کار</th><th>واحد</th><th>مقدار</th><th>پرت ٪</th><th>بهای واحد مصالح (تومان)</th><th>دستمزد (تومان)</th><th>ماشین‌آلات (تومان)</th><th>حمل و سایر (تومان)</th><th>برآورد ردیف (تومان)</th><th class="no-print">حذف</th></tr></thead>
+    <tbody id="boqRows"></tbody>
+   </table>
+  </div>
+  <div id="boqValidationPanel" class="validation-panel" role="alert" aria-live="polite" hidden></div>
+  <div class="kpis" style="margin-top:12px">
+   <div class="kpi"><small>جمع برآورد متره</small><strong id="boqEstimate">۰ تومان</strong></div>
+   <div class="kpi"><small>تعداد ردیف‌های فعال</small><strong id="boqCount">۰</strong></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>کنترل بودجه، تعهدات و پرداخت‌ها</h2>
+  <p class="help">مبالغ بودجه، قرارداد/تعهد و پرداخت‌شده را برای هر ردیف وارد کنید. انحراف بودجه بر مبنای برآورد متره محاسبه می‌شود؛ مانده تعهد و مانده بودجه پس از پرداخت نیز جداگانه نمایش داده می‌شود.</p>
+  <div class="table-scroll" role="region" aria-label="جدول کنترل بودجه؛ برای مشاهده ستون‌های بیشتر افقی پیمایش کنید" tabindex="0">
+   <table id="controlTable">
+    <thead><tr><th>شرح کار</th><th>برآورد متره</th><th>بودجه مصوب</th><th>تعهد / قرارداد</th><th>پرداخت‌شده</th><th>انحراف برآورد از بودجه</th><th>مانده تعهد از قرارداد</th><th>مانده بودجه پس از پرداخت</th></tr></thead>
+    <tbody id="controlRows"></tbody>
+   </table>
+  </div>
+  <div class="kpis" style="margin-top:12px">
+   <div class="kpi"><small>بودجه کل</small><strong id="budgetTotal">۰ تومان</strong></div>
+   <div class="kpi"><small>تعهدات کل</small><strong id="commitTotal">۰ تومان</strong></div>
+   <div class="kpi"><small>پرداخت کل</small><strong id="paidTotal">۰ تومان</strong></div>
+   <div class="kpi"><small>انحراف کل برآورد از بودجه</small><strong id="varianceTotal">۰ تومان</strong></div>
+  </div>
+  <div class="notice" id="boqWarnings">برای گزارش کنترل هزینه، ردیف‌ها و مقادیر واقعی را تکمیل کنید.</div>
+ </div>
+ <div class="panel">
+  <h2>خلاصه روش محاسبه</h2>
+  <div id="boqFormula">
+   <p>مقدار قابل پرداخت = مقدار پایه × (۱ + درصد پرت ÷ ۱۰۰)</p>
+   <p>هزینه مصالح = مقدار قابل پرداخت × بهای واحد مصالح</p>
+   <p>جمع ردیف = هزینه مصالح + دستمزد + ماشین‌آلات + حمل و سایر</p>
+   <p>انحراف بودجه = برآورد متره − بودجه مصوب؛ مقدار مثبت یعنی برآورد از بودجه بیشتر است.</p>
+   <p>مانده تعهد = قرارداد/تعهد − پرداخت‌شده؛ مانده بودجه پس از پرداخت = بودجه مصوب − پرداخت‌شده. مقادیر منفی نیازمند بررسی هستند.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="income"><div class="panel"><h2>درآمد، فروش و ارزش خروج</h2><div class="fields"><div class="field"><label>قیمت فروش هر مترمربع واحد (تومان)</label><input id="salePrice" type="number" min="0" step="100000" value=""></div><div class="field"><label>قیمت فروش تجاری / اداری هر مترمربع (تومان)</label><input id="commercialPrice" type="number" min="0" step="100000" value="0"></div><div class="field"><label>مساحت قابل فروش تجاری / اداری (مترمربع)</label><input id="commercialArea" type="number" min="0" step="0.1" value="0"></div><div class="field"><label>هزینه بازاریابی و فروش (تومان)</label><input id="marketing" type="number" min="0" value="0"></div><div class="field"><label>مالیات و عوارض فروش برآوردی (%)</label><input id="sellTax" type="number" min="0" max="100" step="0.1" value="0"></div><div class="field"><label>درصد پیش‌فروش از درآمد واحدها (%)</label><input id="presale" type="number" min="0" max="100" step="1" value="0"></div><div class="field"><label>تخفیف پیش‌فروش (%)</label><input id="discount" type="number" min="0" max="100" step="0.1" value="0"></div></div><div class="notice">درآمد بر مبنای قیمت فروش واردشده محاسبه می‌شود. زمان وصول، نکول خریدار، کسورات قراردادی و مالیات واقعی به‌صورت کامل مدل نشده‌اند؛ برای تحلیل نقدینگی باید برنامه فروش و وصول واقعی تعریف شود.</div></div></section>
+<section class="section" id="finance"><div class="panel"><h2>تأمین مالی و مشارکت</h2><div class="fields"><div class="field"><label>مبلغ تسهیلات (تومان)</label><input id="loan" type="number" min="0" value="0"></div><div class="field"><label>نرخ سالانه تسهیلات (%)</label><input id="loanRate" type="number" min="0" max="100" step="0.1" value="23"></div><div class="field"><label>کارمزد و هزینه اخذ تسهیلات (تومان)</label><input id="loanFee" type="number" min="0" value="0"></div><div class="field"><label>سهم مالک از سود (%)</label><input id="ownerShare" type="number" min="0" max="100" step="1" value="50"></div><div class="field"><label>سهم سازنده از سود (%)</label><input id="builderShare" type="number" min="0" max="100" step="1" value="50"></div><div class="field"><label>هزینه خواب سرمایه / نرخ تنزیل سالانه (%)</label><input id="discountRate" type="number" min="0" max="100" step="0.1" value="25"></div></div><div class="notice">این بخش ورودی مبلغ و نرخ تسهیلات و سهم مشارکت را نگه می‌دارد. برای تحلیل زمان‌دار، برنامه برداشت و بازپرداخت را در زبانه جریان نقدی تنظیم کنید.</div></div></section>
+<section class="section" id="cashflow"><div class="panel"><h2>مدل جریان نقدی دوره‌ای</h2><p class="help">برنامه پایه به‌صورت ماهانه ساخته می‌شود. توزیع هزینه و درآمد در بازه انتخابی یکنواخت است؛ برای پروژه واقعی، بازه‌ها و مبلغ‌ها را بر اساس برنامه اجرایی و قرارداد اصلاح کنید.</p><div class="fields">
+<div class="field"><label for="cfCostStart">شروع پرداخت هزینه ساخت (ماه)</label><input id="cfCostStart" type="number" min="1" value="1"></div>
+<div class="field"><label for="cfCostEnd">پایان پرداخت هزینه ساخت (ماه)</label><input id="cfCostEnd" type="number" min="1" value="18"></div>
+<div class="field"><label for="cfRevenueStart">شروع دریافت درآمد فروش (ماه)</label><input id="cfRevenueStart" type="number" min="0" value="12"></div>
+<div class="field"><label for="cfRevenueEnd">پایان دریافت درآمد فروش (ماه)</label><input id="cfRevenueEnd" type="number" min="0" value="18"></div>
+<div class="field"><label for="cfDrawMonth">ماه دریافت کل تسهیلات (۰ = ابتدای پروژه)</label><input id="cfDrawMonth" type="number" min="0" value="0"></div>
+<div class="field"><label for="cfGrace">دوره تنفس اصل تسهیلات (ماه)</label><input id="cfGrace" type="number" min="0" value="18"></div>
+<div class="field"><label for="cfRepay">مدت بازپرداخت اصل (ماه)</label><input id="cfRepay" type="number" min="1" value="24"></div>
+</div><h3>برنامه ماهانه سفارشی (اختیاری)</h3><p class="help">برای هر ماهی که برنامه واقعی متفاوتی دارد، یک سطر با قالب «ماه،هزینه ساخت،دریافت فروش،سایر دریافت،سایر پرداخت» وارد کنید. ماه صفر نیز مجاز است. مبالغ به تومان و بدون جداکننده هزارگان باشند. در ستون هزینه یا فروش، مقدار واردشده جایگزین سهم یکنواخت همان ماه می‌شود؛ سایر دریافت و پرداخت به جریان اضافه می‌شوند.</p><div class="field"><label for="cfMonthlyCsv">ماه،هزینه ساخت،دریافت فروش،سایر دریافت،سایر پرداخت</label><textarea id="cfMonthlyCsv" rows="6" placeholder="1,250000000,0,0,0&#10;2,310000000,0,0,0&#10;12,0,850000000,50000000,0"></textarea></div><h3>برنامه برداشت و بازپرداخت تسهیلات (اختیاری)</h3><p class="help">در صورت ثبت حداقل یک سطر، این برنامه جایگزین برداشت یک‌باره و بازپرداخت اقساط مساوی می‌شود. قالب: ماه،مبلغ برداشت،بازپرداخت اصل. بهره هر ماه بر مانده بدهی پس از برداشت همان ماه و پیش از بازپرداخت اصل محاسبه می‌شود. نرخ بهره ثابت و سالانه است.</p><div class="field"><label for="cfLoanCsv">ماه،برداشت تسهیلات،بازپرداخت اصل</label><textarea id="cfLoanCsv" rows="5" placeholder="0,500000000,0&#10;4,300000000,0&#10;10,0,100000000&#10;11,0,100000000"></textarea></div><h3>برنامه زمان‌بندی پیش‌فروش و وصول مطالبات</h3><p class="help">هر سطر: ماه،مبلغ وصولی. مبلغ‌ها باید دریافتی واقعی همان ماه باشند؛ این برنامه جایگزین توزیع یکنواخت درآمد فروش می‌شود. می‌توانید پیش‌پرداخت، اقساط و تسویه نهایی را در ماه‌های جداگانه وارد کنید.</p><div class="field"><label for="cfPresaleCsv">ماه،مبلغ دریافتی (تومان)</label><textarea id="cfPresaleCsv" rows="5" placeholder="2,500000000&#10;5,250000000&#10;8,250000000&#10;18,1500000000"></textarea></div><div class="notice">مجموع وصولی‌های این جدول باید با مبلغ فروش مورد انتظار و قراردادها تطبیق داده شود. ثبت جدول پیش‌فروش، درآمد یکنواخت عمومی را حذف می‌کند تا دوباره‌شماری رخ ندهد.</div><h3>آورده نقدی مالک و سازنده و ترتیب بازگشت سرمایه</h3><p class="help">هر سطر: ماه،آورده مالک،آورده سازنده. آورده‌ها به‌عنوان تأمین نقدینگی ثبت می‌شوند. در صورت وجود مازاد نقدی، ابتدا اصل آورده‌های پرداخت‌شده به نسبت مانده سرمایه هر طرف بازگردانده می‌شود؛ پس از تسویه آورده‌ها، مازاد با نسبت سهم سود مالک و سازنده تقسیم می‌شود. این یک الگوی پیش‌فرض است و باید با قرارداد مشارکت تطبیق داده شود.</p><div class="field"><label for="cfCapitalCsv">ماه،آورده مالک،آورده سازنده (تومان)</label><textarea id="cfCapitalCsv" rows="5" placeholder="0,2000000000,500000000&#10;3,500000000,300000000&#10;6,0,400000000"></textarea></div>
+<h3>ارزش‌گذاری اقتصادی مشارکت و واحدهای تخصیصی</h3>
+<p class="help">ارزش زمین به‌عنوان آورده غیرنقدی مالک در تحلیل اقتصادی منظور می‌شود، اما وجه نقد تلقی نمی‌شود و به جریان نقدی ماه صفر اضافه نمی‌گردد. ارزش واحدهای تخصیصی باید بر مبنای ارزش روز قابل تحقق و با مبنای قیمت‌گذاری یکسان وارد شود. این تحلیل، مقایسه اقتصادی است و به‌تنهایی جایگزین شروط قرارداد، هزینه‌های انتقال، بدهی‌ها یا تعدیلات کیفیت و زمان تحویل نیست.</p>
+<div class="fields">
+<div class="field"><label for="cfLandValue">ارزش روز زمین (آورده غیرنقدی مالک ـ تومان)</label><input id="cfLandValue" type="number" min="0" step="1000000" value="0"></div>
+<div class="field"><label for="cfOwnerAllocatedValue">ارزش روز واحدها/حقوق تخصیصی مالک (تومان)</label><input id="cfOwnerAllocatedValue" type="number" min="0" step="1000000" value="0"></div>
+<div class="field"><label for="cfBuilderAllocatedValue">ارزش روز واحدها/حقوق تخصیصی سازنده (تومان)</label><input id="cfBuilderAllocatedValue" type="number" min="0" step="1000000" value="0"></div>
+</div><div id="equityAnalysis" class="kpis"></div>
+
+<div class="notice">اگر این برنامه را وارد کنید، مبلغ تسهیلات، ماه برداشت، دوره تنفس و مدت بازپرداخت خودکار برای جریان نقدی نادیده گرفته می‌شوند؛ کارمزد تسهیلات همچنان در ماه صفر منظور می‌شود. مبلغ بازپرداخت بیش از مانده بدهی به اندازه مانده محدود می‌شود.</div><div class="notice">قالب نمونه صرفاً آموزشی است. فقط ماه‌هایی را وارد کنید که برنامه واقعی آن‌ها را می‌دانید. ردیف‌های تکراری برای یک ماه مجاز نیستند.</div><div class="notice">فرض‌های مدل: هزینه زمین و کارمزد در ماه صفر؛ هزینه ساخت به‌صورت مساوی بین ماه شروع و پایان؛ فروش به‌صورت مساوی در بازه دریافت؛ در حالت پایه تسهیلات یک‌باره و اقساط مساوی است؛ در حالت برنامه اختصاصی، برداشت و بازپرداخت ماهانه مطابق سطرهای ثبت‌شده محاسبه می‌شود. بهره ماهانه بر مانده بدهی پس از برداشت همان ماه و پیش از بازپرداخت اصل محاسبه می‌شود. مانده بدهی در پایان دوره نمایش داده می‌شود. پرداخت اصل وام هزینه پروژه نیست، بلکه خروج نقدی تأمین مالی است.</div><div id="cashflowKpis" class="kpis"></div><h3>جدول جریان نقدی و اقساط</h3><div class="table-scroll"><table id="cashflowTable"><thead><tr><th>ماه</th><th>هزینه ساخت</th><th>دریافت فروش</th><th>سایر دریافت</th><th>سایر پرداخت</th><th>برداشت وام</th><th>بهره</th><th>بازپرداخت اصل</th><th>جریان خالص</th><th>آورده مالک</th><th>آورده سازنده</th><th>بازگشت آورده مالک</th><th>بازگشت آورده سازنده</th><th>سهم سود مالک</th><th>سهم سود سازنده</th><th>مانده بدهی</th></tr></thead><tbody></tbody></table></div><p class="help">NPV بر اساس نرخ تنزیل سالانه و دوره ماهانه محاسبه می‌شود. IRR سالانه‌شده از جریان‌های ماهانه به دست می‌آید؛ اگر جریان نقدی تغییر علامت مناسب نداشته باشد، IRR قابل محاسبه نیست.</p></div></section><section class="section" id="results"><div class="panel"><h2>نتیجه تحلیل و سناریوها</h2><div id="resultDetail"></div><h3>تحلیل حساسیت سه‌گانه</h3><div id="scenarios" class="scenario-grid"></div><h3>ساختار هزینه پروژه</h3><div id="costTable"></div><div class="notice" id="riskNotes"></div></div></section>
+</main>
+<aside><div class="panel"><h2>داشبورد زنده پروژه</h2><div class="kpis"><div class="kpi"><small>زیربنای ناخالص روی زمین</small><strong id="kGross">—</strong></div><div class="kpi"><small>سطح قابل فروش برآوردی</small><strong id="kSellable">—</strong></div><div class="kpi"><small>کل هزینه پروژه</small><strong id="kCost">—</strong></div><div class="kpi"><small>کل درآمد فروش</small><strong id="kRevenue">—</strong></div><div class="kpi"><small>سود / زیان پروژه</small><strong id="kProfit">—</strong></div><div class="kpi"><small>بازده کل هزینه (ROI)</small><strong id="kRoi">—</strong></div></div><div class="result-line"><span>قیمت سربه‌سر هر مترمربع</span><strong id="kBreak">—</strong></div><div class="result-line"><span>حاشیه سود از فروش</span><strong id="kMargin">—</strong></div><div class="result-line"><span>مدت پروژه</span><strong id="kDuration">—</strong></div><div class="actions no-print"><button class="btn primary" id="calculate">محاسبه و به‌روزرسانی</button><button class="btn" id="print">چاپ گزارش تفصیلی</button><button class="btn" id="save">ذخیره روی همین دستگاه</button><button class="btn" id="load">بازیابی</button><button class="btn" id="reset">پاک‌کردن فرم</button></div><p class="help">ذخیره‌سازی فقط در مرورگر همین دستگاه انجام می‌شود؛ اطلاعات به سرور ارسال نمی‌شود.</p><div id="validation" role="alert" aria-live="polite"></div></div><div class="panel"><h2>راهنمای اعتبار نتایج</h2><p class="help">نتیجه به کیفیت داده‌های ورودی وابسته است. مقادیر خالی صفر تلقی می‌شوند. پیش از تصمیم سرمایه‌گذاری، ارقام زمین، مجوز، هزینه اجرا، قیمت فروش و مالیات را مستند و به‌روز کنید.</p><div class="notice bad">این ابزار نرم‌افزار رسمی متره و برآورد، دفتر فنی، کنترل پروژه یا مشاوره حقوقی/مالیاتی نیست. خروجی‌های فنی و مالی باید توسط متخصص ذی‌صلاح کنترل شوند.</div></div></aside></div>
+<div class="report-only" id="reportMeta"></div><div class="report-only" id="reportInputs"></div><div class="report-only" id="reportBoq"></div></div>
+</div>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <strong>املاک پالادیوم | PALLADIUM REAL ESTATE</strong>
+        <p>مشاوره تخصصی خرید و فروش آپارتمان، املاک تجاری و زمین در شیراز؛ با تمرکز محوری بر منطقه ۱۰ شهرداری شیراز و مناطق منتخب شهر.</p>
+        <p>نام رسمی مندرج در مجوز: <strong>املاک پالادیم</strong></p>
+      </div>
+      <div>
+        <strong>صفحات و راهنماها</strong>
+        <p><a href="/">صفحه اصلی</a></p>
+        <p><a href="/region-10/">محدوده فعالیت منطقه ۱۰ شیراز</a></p>
+        <p><a href="/maps/">نقشه شیراز و منطقه ۱۰</a></p>
+        <p><a href="/services/">خدمات معاملاتی و مشاوره</a></p>
+        <p><a href="/guides/">راهنماهای ملکی</a></p>
+        <p><a href="/inquiries/">استعلام‌های رسمی ملک</a></p>
+        <p><a href="/site-index/">فهرست کامل مطالب سایت</a></p>
+      </div>
+      <div>
+        <strong>فایل‌ها و ابزارها</strong>
+        <p><a href="/listings/?deal=فروش">فایل‌های فروش</a></p>
+        <p><a href="/listings/?deal=اجاره">فایل‌های رهن و اجاره</a></p>
+        <p><a href="/request/">ثبت درخواست خرید، فروش، اجاره</a></p>
+        <p><a href="/valuation/">برآورد ارزش ملک</a></p>
+        <p><a href="/calculators/">ماشین‌حساب‌ها</a></p>
+        <p><a href="/contact/">نشانی دفتر، ساعت کاری و نقشه‌ها</a></p>
+        <p><a href="#" data-search-open="">جستجو در سایت</a></p>
+      </div>
+      <div>
+        <strong>ارتباط مستقیم و آگهی‌ها</strong>
+        <p>خط اول: <a href="tel:+989999959369" data-track-event="phone_click" data-track-label="footer_call_1">09999959369</a> (<a href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="footer_wa_1">واتساپ</a>)</p>
+        <p>خط دوم: <a href="tel:+989999959370" data-track-event="phone_click" data-track-label="footer_call_2">09999959370</a> (<a href="https://wa.me/989999959370" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="footer_wa_2">واتساپ</a>)</p>
+        <p><a href="https://divar.ir/pro/LlNQEiuJ" target="_blank" rel="noopener noreferrer" data-track-event="divar_click" data-track-label="footer_divar">مشاهده آگهی‌ها در دیوار</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>شیراز، بزرگراه آیت‌الله رئیسی، خیابان شهید خسرو آزادی، ساختمان هوم مهر ۲، طبقه همکف • کد پستی: ۷۱۸۸۳۴۳۷۲۵</span>
+      <span>© <span id="year">2026</span> املاک پالادیوم. تمامی حقوق محفوظ است.</span>
+    </div>
+  </div>
+<div class="container"><div class="social-row" aria-label="شبکه‌های اجتماعی املاک پالادیوم"><a href="https://www.instagram.com/amlakpalladium_ir/" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_instagram"><img class="ic" src="/assets/social/instagram.webp" width="28" height="28" alt="لوگوی اینستاگرام" loading="lazy" style="border-radius:8px;background:#fff;object-fit:contain"><span>اینستاگرام</span></a><a href="https://t.me/amlakpalladium_ir" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_telegram"><img class="ic" src="/assets/social/telegram.webp" width="28" height="28" alt="لوگوی تلگرام" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain"><span>تلگرام</span></a><a href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_whatsapp"><img class="ic" src="/assets/social/whatsapp.webp" width="28" height="28" alt="لوگوی واتساپ" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain"><span>واتساپ</span></a><a href="https://ble.ir/amlakpalladium" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_bale"><img class="ic" src="/assets/social/bale.webp" width="28" height="28" alt="لوگوی بله" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain"><span>بله</span></a><a href="https://eitaa.com/amlakpalladium_ir" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_eitaa"><img class="ic" src="/assets/social/eitaa.webp" width="28" height="28" alt="لوگوی ایتا" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain"><span>ایتا</span></a><a href="https://divar.ir/pro/LlNQEiuJ" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_divar"><img class="ic" src="/assets/social/divar.webp" width="28" height="28" alt="لوگوی دیوار" loading="lazy" style="border-radius:8px;background:#fff;object-fit:contain"><span>دیوار</span></a><a href="https://www.linkedin.com/company/amlakpalladium" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_linkedin"><svg class="ic" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="16" fill="#0a66c2"/><text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Tahoma,Arial,sans-serif">in</text></svg><span>لینکدین</span></a><a href="tel:+989999959369" data-track-event="social_click" data-track-label="footer_phone"><svg class="ic" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="16" fill="#0f172a"/><path d="M11 9h3l1.5 4-2 1.3a9 9 0 0 0 4.2 4.2L19 16.5l4 1.5v3c0 1-1 2-2 2C14 23 9 18 9 11c0-1 1-2 2-2z" fill="#fff"/></svg><span>تماس</span></a></div></div>
+</footer>
+<div class="mobile-cta" aria-label="ارتباط سریع موبایل">
+  <a class="call" href="tel:+989999959369" data-track-event="phone_click" data-track-label="mobile_call">تماس</a>
+  <a class="wa" href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="mobile_whatsapp">واتساپ</a>
+  <a class="req-cta" href="/request/" data-track-event="request_click" data-track-label="mobile_request">ثبت درخواست</a>
+</div>
+<script src="/listings/data.js?v=20261227"></script>
+<script src="/analytics.js?v=20261227" defer></script>
+<script src="/app.js?v=20261227" defer></script>
+<script src="engine.js"></script>
+<script>
+(()=>{'use strict';
+const ids=['name','address','owner','date','landArea','coverage','density','floors','basements','sellableRatio','landPrice','acquisition','costMode','unitCost','structure','masonry','mep','finish','equipment','excavation','permit','design','utilities','legal','management','contingency','inflation','duration','salePrice','commercialPrice','commercialArea','marketing','sellTax','presale','discount','loan','loanRate','loanFee','ownerShare','builderShare','discountRate','cfCostStart','cfCostEnd','cfRevenueStart','cfRevenueEnd','cfDrawMonth','cfGrace','cfRepay'];
+const $=id=>document.getElementById(id);
+const normalizeDigits=value=>String(value??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const parseNumeric=value=>{const x=normalizeDigits(value).replace(/[٬,\s]/g,'').replace(/٫/g,'.');const n=Number(x);return Number.isFinite(n)?n:0};
+const v=id=>parseNumeric($(id)?.value);
+const formatGrouped=value=>{const raw=normalizeDigits(value).replace(/[٬,\s]/g,'').replace(/٫/g,'.');if(raw===''||raw==='-'||raw==='.')return raw;const n=Number(raw);if(!Number.isFinite(n))return value;const parts=raw.split('.');return Number(parts[0]).toLocaleString('fa-IR')+(parts.length>1?'٫'+parts.slice(1).join(''): '');};
+function initNumericFormatting(root=document){root.querySelectorAll('input[type="number"]').forEach(el=>{el.type='text';el.inputMode='decimal';el.autocomplete='off';el.classList.add('numeric-formatted');el.value=formatGrouped(el.value);el.addEventListener('focus',()=>{el.value=normalizeDigits(el.value).replace(/[٬,\s]/g,'')});el.addEventListener('blur',()=>{el.value=formatGrouped(el.value)});});}
+
+const money=n=>Number.isFinite(n)?Math.round(n).toLocaleString('fa-IR')+' تومان':'—';const escHtml=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));const num=n=>Number.isFinite(n)?n.toLocaleString('fa-IR',{maximumFractionDigits:2}):'—';const pct=n=>Number.isFinite(n)?num(n)+'٪':'—';
+const read=()=>Object.fromEntries(ids.map(id=>[id,$(id).value]));
+const simpleAllowed=new Set(['name','address','date','landArea','density','landPrice','unitCost','salePrice']);
+ids.forEach(id=>{const el=$(id);const field=el?.closest('.field');if(field&&!simpleAllowed.has(id))field.classList.add('advanced-field');});
+['برآورد مرحله‌ای (تومان)','هزینه‌های غیرمستقیم و ریسک'].forEach(t=>{const h=[...document.querySelectorAll('h3')].find(x=>x.textContent.trim()===t);if(h){h.classList.add('advanced-content');h.nextElementSibling?.classList.add('advanced-content');}});
+let calcMode='pro';
+function setCalcMode(mode){
+  calcMode=mode==='simple'?'simple':'pro';
+  const simple=calcMode==='simple';
+  document.body.classList.toggle('simple-mode',simple);
+  const simpleButton=$('simpleMode'), proButton=$('proMode');
+  [[simpleButton,simple],[proButton,!simple]].forEach(([button,selected])=>{
+    button.setAttribute('aria-pressed',String(selected));
+    button.dataset.selected=String(selected);
+    button.classList.toggle('primary',selected);
+    button.classList.toggle('mode-active',selected);
+  });
+  $('simpleAssumptions').hidden=!simple;
+  $('modeDescription').textContent=simple?'فقط ورودی‌های اصلی نمایش داده می‌شوند؛ مفروضات ساده‌شده در محاسبه اعمال می‌شوند.':'تمام ورودی‌ها و ابزارهای تخصصی فعال هستند.';
+  render();
+}
+$('simpleMode').addEventListener('click',()=>setCalcMode('simple'));$('proMode').addEventListener('click',()=>setCalcMode('pro'));
+function calc(over={}){const x={};ids.forEach(id=>x[id]=v(id));if(calcMode==='simple'){Object.assign(x,{coverage:60,floors:5,basements:1,sellableRatio:82,acquisition:0,costMode:'unit',structure:0,masonry:0,mep:0,finish:0,equipment:0,excavation:0,permit:0,design:0,utilities:0,legal:0,management:0,contingency:10,inflation:0,duration:18,commercialPrice:0,commercialArea:0,marketing:0,sellTax:0,presale:0,discount:0,loan:0,loanRate:0,loanFee:0,ownerShare:50,builderShare:50,discountRate:0});}Object.assign(x,over);return window.PalladiumProjectEngine.calculateProject(x,calcMode==='simple'?0:getBoqTotal(),over); }
+function validate(r){let e=[];
+document.querySelectorAll('input.numeric-formatted').forEach(el=>{if(calcMode==='simple'&&el.closest('.advanced-field'))return;if(el.value.trim()==='')return;const label=el.closest('.field')?.querySelector('label')?.textContent||el.getAttribute('aria-label')||'یک ورودی عددی';const n=parseNumeric(el.value),min=el.dataset.min??el.getAttribute('min'),max=el.dataset.max??el.getAttribute('max');if(el.value.trim()!==''&&(!Number.isFinite(n)||(min!==null&&n<Number(min))||(max!==null&&n>Number(max))))e.push(label+' خارج از محدوده مجاز یا نامعتبر است.');});
+if($('date').value&&!isValidJalaliDate($('date').value))e.push('تاریخ مبنای برآورد باید تاریخ معتبر هجری شمسی به شکل YYYY/MM/DD باشد.');if(r.x.landArea<=0)e.push('مساحت زمین باید بیشتر از صفر باشد.');if(r.x.coverage<0||r.x.coverage>100)e.push('سطح اشغال باید بین صفر تا ۱۰۰ درصد باشد.');if(r.x.sellableRatio<0||r.x.sellableRatio>100)e.push('ضریب مفید باید بین صفر تا ۱۰۰ درصد باشد.');if(r.x.duration<=0)e.push('مدت ساخت باید بیشتر از صفر باشد.');if(r.x.floors<=0)e.push('تعداد طبقات روی زمین باید بیشتر از صفر باشد؛ این ورودی برای کنترل سازگاری تراکم استفاده می‌شود.');if(!Number.isInteger(r.x.floors))e.push('تعداد طبقات روی زمین باید عدد صحیح باشد.');if(!Number.isInteger(r.x.basements))e.push('تعداد طبقات زیرزمین باید عدد صحیح باشد.');if(r.x.presale>0&&r.x.discount>100)e.push('تخفیف پیش‌فروش نامعتبر است.');if(r.x.ownerShare+r.x.builderShare<=0)e.push('مجموع سهم مالک و سازنده باید بیشتر از صفر باشد.');if(Math.abs(r.x.ownerShare+r.x.builderShare-100)>0.01)e.push('مجموع سهم مالک و سازنده ۱۰۰ درصد نیست؛ تقسیم سود بر اساس نسبت دو سهم انجام می‌شود.');if(r.x.costMode==='stages'&&r.direct===0)e.push('روش مرحله‌ای انتخاب شده اما جمع هزینه مراحل صفر است.');if(r.x.costMode==='boq'&&r.direct===0)e.push('روش متره تفصیلی انتخاب شده اما جمع ردیف‌های متره صفر است.');if(r.x.salePrice<=0&&r.x.commercialPrice<=0)e.push('قیمت فروش وارد نشده است؛ درآمد و سود قابل اتکا نیست.');return e;}
+function line(a,b){return `<div class="result-line"><span>${a}</span><strong>${b}</strong></div>`}
+function parseLoanSchedule(raw){const rows=[];const seen=new Set();for(const [i,line] of String(raw||'').split(/\r?\n/).entries()){if(!line.trim())continue;const parts=line.split(',').map(x=>x.trim());if(parts.length!==3)throw new Error('سطر تسهیلات '+(i+1)+' باید دقیقاً ۳ ستون داشته باشد.');const month=Number(parts[0]),draw=Number(parts[1]),principal=Number(parts[2]);if(!Number.isInteger(month)||month<0||![draw,principal].every(x=>Number.isFinite(x)&&x>=0))throw new Error('مقادیر سطر تسهیلات '+(i+1)+' معتبر نیست.');if(seen.has(month))throw new Error('ماه '+month+' در برنامه تسهیلات تکراری است.');seen.add(month);rows.push({month,draw,principal});}return rows;}
+function parseCapitalSchedule(raw){const rows=[];const seen=new Set();for(const [i,line] of String(raw||'').split(/\r?\n/).entries()){if(!line.trim())continue;const parts=line.split(',').map(x=>x.trim());if(parts.length!==3)throw new Error('سطر آورده شرکا '+(i+1)+' باید دقیقاً ۳ ستون داشته باشد.');const month=Number(parts[0]),owner=Number(parts[1]),builder=Number(parts[2]);if(!Number.isInteger(month)||month<0||![owner,builder].every(x=>Number.isFinite(x)&&x>=0))throw new Error('مقادیر سطر آورده شرکا '+(i+1)+' معتبر نیست.');if(seen.has(month))throw new Error('ماه '+month+' در برنامه آورده شرکا تکراری است.');seen.add(month);rows.push({month,owner,builder});}return rows;}
+function parsePresaleSchedule(raw){const rows=[];const seen=new Set();for(const [i,line] of String(raw||'').split(/\r?\n/).entries()){if(!line.trim())continue;const parts=line.split(',').map(x=>x.trim());if(parts.length!==2)throw new Error('سطر پیش‌فروش '+(i+1)+' باید دقیقاً ۲ ستون داشته باشد.');const month=Number(parts[0]),amount=Number(parts[1]);if(!Number.isInteger(month)||month<0||!Number.isFinite(amount)||amount<0)throw new Error('ماه یا مبلغ سطر پیش‌فروش '+(i+1)+' معتبر نیست.');if(seen.has(month))throw new Error('ماه '+month+' در برنامه پیش‌فروش تکراری است؛ دریافتی‌های همان ماه را جمع کنید.');seen.add(month);rows.push({month,amount});}return rows;}
+function parseMonthlySchedule(raw){const rows=[];const seen=new Set();for(const [i,line] of String(raw||'').split(/\r?\n/).entries()){if(!line.trim())continue;const parts=line.split(',').map(x=>x.trim());if(parts.length!==5)throw new Error('سطر '+(i+1)+' باید دقیقاً ۵ ستون داشته باشد.');const [month,cost,revenue,otherIn,otherOut]=parts.map(Number);if(!Number.isInteger(month)||month<0)throw new Error('شماره ماه در سطر '+(i+1)+' معتبر نیست.');if(seen.has(month))throw new Error('ماه '+month+' تکراری است.');if([cost,revenue,otherIn,otherOut].some(x=>!Number.isFinite(x)||x<0))throw new Error('مبالغ سطر '+(i+1)+' باید عدد نامنفی باشند.');seen.add(month);rows.push({month,cost:parts[1]===''?undefined:cost,revenue:parts[2]===''?undefined:revenue,otherIn,otherOut});}return rows;}
+function render(){const r=calc();const errs=validate(r);document.querySelectorAll('.numeric-formatted,.jalali-date').forEach(el=>el.classList.remove('is-invalid'));const invalidMap=[['تاریخ مبنای برآورد','date'],['مساحت زمین','landArea'],['سطح اشغال','coverage'],['ضریب مفید','sellableRatio'],['مدت ساخت','duration'],['تعداد طبقات روی زمین','floors'],['زیرزمین','basements'],['پیش‌فروش','presale'],['تخفیف','discount'],['سهم مالک','ownerShare'],['قیمت فروش','salePrice'],['هزینه مرحله‌ای','costMode'],['متره تفصیلی','costMode']];errs.forEach(e=>{invalidMap.forEach(([t,id])=>{if(e.includes(t))$(id)?.classList.add('is-invalid')});if(e.includes('مجموع سهم مالک')){$('ownerShare').classList.add('is-invalid');$('builderShare').classList.add('is-invalid')}});$('validation').innerHTML=errs.map(e=>{const map=[['تاریخ مبنای برآورد','date'],['مساحت زمین','landArea'],['سطح اشغال','coverage'],['ضریب مفید','sellableRatio'],['مدت ساخت','duration'],['تعداد طبقات روی زمین','floors'],['زیرزمین','basements'],['پیش‌فروش','presale'],['تخفیف','discount'],['سهم مالک','ownerShare'],['هزینه مرحله‌ای','costMode'],['متره تفصیلی','costMode'],['قیمت فروش','salePrice']];const hit=map.find(([t])=>e.includes(t));return `<div>• ${hit?`<button type="button" class="error-jump" data-target="${hit[1]}">${e}</button>`:e}</div>`}).join('');$('kGross').textContent=num(r.gross)+' م²';$('kSellable').textContent=num(r.sellable+r.x.commercialArea)+' م²';$('kCost').textContent=money(r.totalCost);$('kRevenue').textContent=money(r.revenue);$('kProfit').textContent=money(r.profit);$('kProfit').className=r.profit>=0?'positive':'negative';$('kRoi').textContent=pct(r.roi);$('kBreak').textContent=money(r.breakEven);$('kMargin').textContent=pct(r.margin);$('kDuration').textContent=num(r.x.duration)+' ماه';
+$('resultDetail').innerHTML=`<h3>۱) مشخصات و سطح زیربنا</h3>${line('مساحت زمین',num(r.x.landArea)+' مترمربع')}${line('سطح اشغال محاسباتی',num(r.foot)+' مترمربع در هر طبقه')}${line('زیربنای ناخالص روی زمین (بر مبنای تراکم کل)',num(r.above)+' مترمربع')}${line('میانگین زیربنای ناخالص هر طبقه',Number.isFinite(r.aboveFloorAverage)?num(r.aboveFloorAverage)+' مترمربع':'—')}${line('ظرفیت هندسی حاصل‌ضرب سطح اشغال در تعداد طبقات',num(r.footprintFloorCapacity)+' مترمربع')}${line('نسبت استفاده از ظرفیت هندسی طبقات',pct(r.footprintUtilization))}${line('زیربنای ناخالص زیرزمین (برآورد بر مبنای سطح اشغال)',num(r.basementTotal)+' مترمربع')}${line('کل زیربنای ناخالص روی زمین و زیرزمین',num(r.gross)+' مترمربع')}${line('سطح مفید / قابل فروش برآوردی روی زمین',num(r.sellable)+' مترمربع')}${line('بخش غیرقابل فروش برآوردی روی زمین',num(r.nonSellableAbove)+' مترمربع')}${r.geometryWarnings.map(w=>`<div class="notice bad">${w}</div>`).join('')}
+<h3>۲) ریز هزینه‌ها و فرمول محاسبه</h3>${line('هزینه مستقیم ساخت',money(r.direct))}${line('هزینه‌های غیرمستقیم',money(r.indirect))}${line('ذخیره پیش‌بینی‌نشده',money(r.contingency))}${line('ضریب افزایش قیمت میانگین دوره',pct(r.midInfl*100))}${line('هزینه ساخت پس از تعدیل زمانی',money(r.escalated))}${line('زمین و هزینه تملک',money(r.landTotal))}${line('هزینه بهره تقریبی تسهیلات',money(r.loanInterest))}${line('کارمزد و هزینه تسهیلات',money(r.x.loanFee))}${line('هزینه بازاریابی و مالیات فروش',money(r.saleCosts))}${line('کل هزینه پروژه',money(r.totalCost))}
+<h3>۳) درآمد و سودآوری</h3>${line('درآمد فروش واحدهای اصلی',money(r.sellable*r.x.salePrice))}${line('درآمد فروش تجاری / اداری',money(r.x.commercialArea*r.x.commercialPrice))}${line('کل درآمد فروش ناخالص',money(r.revenue))}${line('وجه پیش‌فروش برآوردی پس از تخفیف',money(r.presaleIncome))}${line('سود / زیان قبل از تقسیم',money(r.profit))}${line('بازده کل هزینه (ROI)',pct(r.roi))}${line('حاشیه سود نسبت به درآمد',pct(r.margin))}${line('قیمت سربه‌سر متوسط هر مترمربع',money(r.breakEven))}${line('سهم سود مالک طبق نسبت ورودی',money(r.ownerProfit))}${line('سهم سود سازنده طبق نسبت ورودی',money(r.builderProfit))}${line('ارزش فعلی تقریبی سود انتهای پروژه',money(r.npv))}
+<h3>۴) مفروضات و روابط محاسباتی</h3><ul><li>زیربنای روی زمین = مساحت زمین × تراکم مجاز ÷ ۱۰۰؛ تعداد طبقات صرفاً برای محاسبه میانگین زیربنای هر طبقه و کنترل ورودی استفاده می‌شود و جایگزین ضوابط واقعی طبقه‌به‌طبقه نیست.</li><li>زیربنای زیرزمین = مساحت زمین × سطح اشغال ÷ ۱۰۰ × تعداد طبقات زیرزمین.</li><li>سطح مفید قابل فروش = زیربنای روی زمین × ضریب مفید ÷ ۱۰۰.</li><li>هزینه تعدیل‌شده = (هزینه مستقیم + غیرمستقیم + ذخیره ریسک) × (۱ + تورم ماهانه)^(مدت ساخت ÷ ۲).</li><li>بهره تقریبی = مبلغ تسهیلات × نرخ سالانه × مدت ساخت به سال × ۰٫۵.</li><li>سود پروژه = درآمد فروش − کل هزینه پروژه.</li><li>ROI = سود ÷ کل هزینه × ۱۰۰.</li><li>NPV نمایش‌داده‌شده، تنزیل ساده سود انتهای دوره است؛ جایگزین NPV مبتنی بر جریان نقدی ماهانه نیست.</li></ul>`;
+const costs=[['زمین و تملک',r.landTotal],['ساخت تعدیل‌شده',r.escalated],['تأمین مالی',r.finance],['فروش و مالیات',r.saleCosts]];$('costTable').innerHTML=`<table><thead><tr><th>سرفصل</th><th>مبلغ</th><th>سهم از هزینه</th></tr></thead><tbody>${costs.map(([n,a])=>`<tr><td data-label="سرفصل">${n}</td><td data-label="مبلغ">${money(a)}</td><td data-label="سهم از هزینه">${pct(r.totalCost?a/r.totalCost*100:0)}</td></tr>`).join('')}</tbody></table>`;
+const scenarios=[['بدبینانه',-.1,-.1],['مبنا',0,0],['خوش‌بینانه',.1,.05]];$('scenarios').innerHTML=scenarios.map(([n,sale,cost])=>{const rr=calc({salePrice:r.x.salePrice*(1+sale),commercialPrice:r.x.commercialPrice*(1+sale),unitCost:r.x.unitCost*(1+cost),structure:r.x.structure*(1+cost),masonry:r.x.masonry*(1+cost),mep:r.x.mep*(1+cost),finish:r.x.finish*(1+cost),equipment:r.x.equipment*(1+cost),excavation:r.x.excavation*(1+cost),boqMultiplier:1+cost});return `<div class="scenario"><b>${n}</b><strong class="${rr.profit>=0?'positive':'negative'}">${money(rr.profit)}</strong><small>ROI: ${pct(rr.roi)}</small></div>`}).join('');
+let notes=[];if(r.profit<0)notes.push('پروژه بر اساس ورودی فعلی زیان‌ده است.');if(r.x.landPrice===0)notes.push('قیمت زمین صفر است؛ سود محاسبه‌شده بدون ارزش اقتصادی زمین می‌تواند به‌شدت گمراه‌کننده باشد.');if(r.x.costMode==='stages'&&r.direct===0)notes.push('هزینه مرحله‌ای تکمیل نشده است.');if(r.x.costMode==='boq'&&r.direct===0)notes.push('جدول متره تفصیلی خالی یا فاقد مقادیر و نرخ‌های معتبر است.');if(r.x.loan>0)notes.push('هزینه مالی صرفاً تخمینی است و برنامه برداشت/بازپرداخت واقعی لحاظ نشده.');if(r.x.inflation>0)notes.push('تورم هزینه با فرض پرداخت متوسط در نیمه دوره اعمال شده است.');if(r.x.presale>0)notes.push('وجه پیش‌فروش پس از تخفیف فقط شاخص برآوردی است و به درآمد کل اضافه نمی‌شود؛ زمان‌بندی وصول و مانده دریافتی در این نسخه مدل نشده است.');$('riskNotes').textContent=notes.length?notes.join(' '):'هشدار ویژه‌ای از قواعد پایه شناسایی نشد؛ این موضوع به معنی تأیید فنی یا اقتصادی پروژه نیست.';
+let monthlySchedule=[],loanSchedule=[],presaleSchedule=[],capitalSchedule=[];try{monthlySchedule=parseMonthlySchedule($('cfMonthlyCsv').value);loanSchedule=parseLoanSchedule($('cfLoanCsv').value);presaleSchedule=parsePresaleSchedule($('cfPresaleCsv').value);capitalSchedule=parseCapitalSchedule($('cfCapitalCsv').value);}catch(e){$('validation').innerHTML+='<div>• برنامه جریان نقدی: '+escHtml(e.message)+'</div>';}const cf=window.PalladiumProjectEngine.calculateCashFlow({monthlySchedule,loanSchedule,presaleSchedule,capitalSchedule,landValue:v('cfLandValue')||0,ownerAllocatedValue:v('cfOwnerAllocatedValue')||0,builderAllocatedValue:v('cfBuilderAllocatedValue')||0,ownerShare:r.x.ownerShare,builderShare:r.x.builderShare,duration:r.x.duration,totalCosts:r.escalated+r.saleCosts,landTotal:r.landTotal,loanFee:r.x.loanFee,totalRevenue:r.revenue,loan:r.x.loan,loanRate:r.x.loanRate,discountRate:r.x.discountRate,costStart:v('cfCostStart')||1,costEnd:v('cfCostEnd')||r.x.duration,revenueStart:v('cfRevenueStart'),revenueEnd:v('cfRevenueEnd')||r.x.duration,drawMonth:v('cfDrawMonth')||0,graceMonths:v('cfGrace')||0,repayMonths:v('cfRepay')||1});
+const kpi=(label,value)=>`<div class="kpi"><small>${label}</small><strong>${value}</strong></div>`;$('cashflowKpis').innerHTML=kpi('NPV جریان نقدی با تأمین مالی',money(cf.npv))+kpi('NPV عملیاتی پروژه',money(cf.projectNpv))+kpi('IRR سالانه',cf.irrAnnual===null?'قابل محاسبه نیست':pct(cf.irrAnnual*100))+kpi('کل ورودی نقدی',money(cf.totalIn))+kpi('کل خروجی نقدی',money(cf.totalOut))+kpi('مانده بدهی پایان دوره',money(cf.endingDebt))+kpi('کل برداشت تسهیلات',money(cf.totalDrawn))+kpi('بیشترین نیاز تجمعی به نقدینگی',money(cf.peakFundingNeed))+kpi('مجموع وصول پیش‌فروش',money(cf.presaleTotal))+kpi('خالص جریان مالک پس از آورده',money(cf.ownerNet))+kpi('خالص جریان سازنده پس از آورده',money(cf.builderNet))+kpi('آورده تسویه‌نشده مالک',money(cf.ownerCapitalOutstanding))+kpi('آورده تسویه‌نشده سازنده',money(cf.builderCapitalOutstanding));const eq=cf.equityAnalysis;$('equityAnalysis').innerHTML=kpi('کل آورده اقتصادی مالک (زمین + نقدی)',money(eq.ownerContribution))+kpi('کل آورده نقدی سازنده',money(eq.builderContribution))+kpi('سهم مالک از کل آورده اقتصادی',eq.ownerContributionShare===null?'—':pct(eq.ownerContributionShare))+kpi('سهم سازنده از کل آورده اقتصادی',eq.builderContributionShare===null?'—':pct(eq.builderContributionShare))+kpi('سهم مالک از ارزش تخصیص‌یافته',eq.ownerAllocationShare===null?'—':pct(eq.ownerAllocationShare))+kpi('سهم سازنده از ارزش تخصیص‌یافته',eq.builderAllocationShare===null?'—':pct(eq.builderAllocationShare))+kpi('اختلاف ارزش تخصیصی مالک با آورده',money(eq.ownerValueGap))+kpi('اختلاف ارزش تخصیصی سازنده با آورده',money(eq.builderValueGap));const monthZeroDraw=cf.manualLoanPlan?(loanSchedule.find(z=>z.month===0)?.draw||0):(v('cfDrawMonth')===0?r.x.loan:0);const monthZeroPrincipal=cf.manualLoanPlan?(loanSchedule.find(z=>z.month===0)?.principal||0):0;const cfLabels=['ماه','هزینه ساخت','دریافت فروش','سایر دریافت','سایر پرداخت','برداشت وام','بهره','بازپرداخت اصل','جریان خالص','آورده مالک','آورده سازنده','بازگشت آورده مالک','بازگشت آورده سازنده','سهم سود مالک','سهم سود سازنده','مانده بدهی'];const cfRow=values=>`<tr>${values.map((value,i)=>`<td data-label="${cfLabels[i]}">${value}</td>`).join('')}</tr>`;const cfBody=[cfRow(['۰',money(r.landTotal),'۰',money(0),'۰',money(monthZeroDraw),'۰',money(monthZeroPrincipal),money(cf.flows[0]),money(capitalSchedule.find(z=>z.month===0)?.owner||0),money(capitalSchedule.find(z=>z.month===0)?.builder||0),money(cf.capitalReturnOwner[0]),money(cf.capitalReturnBuilder[0]),money(cf.profitDistributionOwner[0]),money(cf.profitDistributionBuilder[0]),money(monthZeroDraw-monthZeroPrincipal)])];cf.rows.forEach(z=>{const cap=capitalSchedule.find(c=>c.month===z.month)||{};cfBody.push(cfRow([z.month,money(z.projectCost),money(z.revenue),money(z.otherIn),money(z.otherOut),money(z.draw),money(z.interest),money(z.principal),money(z.net),money(cap.owner||0),money(cap.builder||0),money(cf.capitalReturnOwner[z.month]),money(cf.capitalReturnBuilder[z.month]),money(cf.profitDistributionOwner[z.month]),money(cf.profitDistributionBuilder[z.month]),money(z.closing)]));});$('cashflowTable').querySelector('tbody').innerHTML=cfBody.join('');
+$('reportMeta').innerHTML=`<h2>گزارش محاسباتی پروژه ساختمانی پالادیوم</h2><p>شناسه گزارش: PAL-BLD-${Date.now().toString().slice(-8)} | تاریخ تهیه: ${new Date().toLocaleString('fa-IR')}</p><p>پروژه: ${escHtml($('name').value||'بدون عنوان')} | نشانی: ${escHtml($('address').value||'ثبت نشده')} | تهیه‌کننده/مالک: ${escHtml($('owner').value||'ثبت نشده')}</p><p>تاریخ مبنای اطلاعات: ${escHtml($('date').value||'ثبت نشده')} | واحد پول: تومان | سطح محاسبه: ${calcMode==='simple'?'سریع (با مفروضات ساده‌شده)':'حرفه‌ای'} | نسخه محاسبه: ۲.۶-فاز۱</p>${calcMode==='simple'?'<p>مفروضات حالت سریع: سطح اشغال ۶۰٪، ۵ طبقه، یک زیرزمین، ضریب مفید ۸۲٪، هزینه غیرمستقیم صفر، ذخیره ۱۰٪، تورم صفر، مدت ۱۸ ماه، بدون تسهیلات و کاربری تجاری و کسورات فروش.</p>':''}`;
+const inputRows=ids.map(id=>{const el=$(id);const label=el.closest('.field')?.querySelector('label')?.textContent||id;const value=el.tagName==='SELECT'?el.options[el.selectedIndex]?.text:(el.value===''?'وارد نشده':el.value);return `<tr><td>${escHtml(label)}</td><td>${escHtml(value)}</td></tr>`}).join('');
+$('reportInputs').innerHTML=`<h2>۱. ورودی‌ها و مفروضات ثبت‌شده</h2><table><thead><tr><th>عنوان ورودی</th><th>مقدار ثبت‌شده</th></tr></thead><tbody>${inputRows}</tbody></table><p>مقادیر خالی در محاسبات عددی این نسخه صفر تلقی می‌شوند؛ هر مقدار خالی که بر نتیجه اثر دارد باید پیش از تصمیم‌گیری تکمیل شود.</p>${calcMode==='simple'?'<p><strong>توضیح حالت سریع:</strong> مقادیر تخصصی درج‌شده در جدول بالا صرفاً برای حفظ داده‌های قبلی نمایش داده شده‌اند؛ محاسبه این گزارش از مفروضات ساده‌شده درج‌شده در سربرگ استفاده می‌کند.</p>':''}<h3>برنامه ماهانه سفارشی</h3><pre>${escHtml($('cfMonthlyCsv').value||'برنامه سفارشی ثبت نشده؛ از توزیع یکنواخت بازه‌ها استفاده شده است.')}</pre><h3>برنامه برداشت و بازپرداخت تسهیلات</h3><pre>${escHtml($('cfLoanCsv').value||'برنامه اختصاصی ثبت نشده؛ از برداشت و بازپرداخت خودکار استفاده شده است.')}</pre><h3>برنامه پیش‌فروش و وصول مطالبات</h3><pre>${escHtml($('cfPresaleCsv').value||'برنامه وصول اختصاصی ثبت نشده؛ از توزیع یکنواخت درآمد استفاده شده است.')}</pre><h3>برنامه آورده مالک و سازنده</h3><pre>${escHtml($('cfCapitalCsv').value||'آورده زمان‌بندی‌شده‌ای ثبت نشده است.')}</pre><p>مانده آورده بازنگشته مالک: ${money(cf.ownerCapitalOutstanding)} | مانده آورده بازنگشته سازنده: ${money(cf.builderCapitalOutstanding)}</p><p>خالص جریان مالک: ${money(cf.ownerNet)} | خالص جریان سازنده: ${money(cf.builderNet)}</p><p>بیشترین نیاز تجمعی نقدینگی (برآورد ساده): ${money(cf.peakFundingNeed)}</p><h3>تحلیل ارزش اقتصادی مشارکت</h3><p>ارزش روز زمین (آورده غیرنقدی مالک): ${money(eq.landValue)}</p><p>آورده نقدی مالک: ${money(eq.ownerCash)} | آورده نقدی سازنده: ${money(eq.builderCash)}</p><p>ارزش واحدهای تخصیصی مالک: ${money(eq.ownerAllocated)} | ارزش واحدهای تخصیصی سازنده: ${money(eq.builderAllocated)}</p><p>سهم مالک از آورده اقتصادی: ${eq.ownerContributionShare===null?'قابل محاسبه نیست':pct(eq.ownerContributionShare)} | سهم مالک از ارزش تخصیصی: ${eq.ownerAllocationShare===null?'قابل محاسبه نیست':pct(eq.ownerAllocationShare)}</p><p>اختلاف ارزش تخصیصی کل با کل آورده اقتصادی: ${money(eq.totalValueGap)}</p><p>اعتبار گزارش: برآورد اولیه و تصمیم‌یار؛ نه گزارش رسمی مهندسی، متره قراردادی، استعلام تعرفه یا مشاوره حقوقی/مالیاتی. نرخ‌ها و ضوابط باید با منبع معتبر و تاریخ مشخص کنترل شوند.</p>`;
+const boqRowsReport=[...boqRows.children].map(row=>{const c=row._control;const desc=row.querySelector('.desc').value||'بدون شرح';return `<tr><td>${escHtml(desc)}</td><td>${escHtml(row.querySelector('.unit').value)}</td><td>${num(rowVal(row,'qty'))}</td><td>${num(rowVal(row,'waste'))}٪</td><td>${money(rowVal(row,'rate'))}</td><td>${money(rowVal(row,'labor')+rowVal(row,'equipment')+rowVal(row,'transport'))}</td><td>${money(rowEstimate(row))}</td><td>${money(rowVal(c,'budget'))}</td><td>${money(rowVal(c,'commit'))}</td><td>${money(rowVal(c,'paid'))}</td></tr>`}).join('');
+$('reportBoq').innerHTML=`<h2>۲. پیوست متره و کنترل هزینه</h2><p>تاریخ مبنای نرخ: ${escHtml($('boqRateDate').value||'ثبت نشده')} | منبع/توضیح نرخ: ${escHtml($('boqRateSource').value||'ثبت نشده')}</p><table><thead><tr><th>شرح</th><th>واحد</th><th>مقدار</th><th>پرت</th><th>نرخ واحد</th><th>دستمزد+تجهیزات+حمل</th><th>برآورد ردیف</th><th>بودجه</th><th>تعهد</th><th>پرداخت</th></tr></thead><tbody>${boqRowsReport||'<tr><td colspan="10">ردیف متره‌ای ثبت نشده است.</td></tr>'}</tbody></table><p>جمع برآورد متره: ${escHtml($('boqEstimate').textContent)} | جمع بودجه: ${escHtml($('budgetTotal').textContent)} | جمع تعهد: ${escHtml($('commitTotal').textContent)} | جمع پرداخت: ${escHtml($('paidTotal').textContent)}</p>`;
+return r;}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;document.querySelectorAll('.calc-tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));});
+initNumericFormatting(document);
+document.addEventListener('focusout',e=>{if(e.target.matches('input.numeric-formatted')){e.target.value=formatGrouped(e.target.value);render();}});
+document.addEventListener('click',e=>{const b=e.target.closest('.error-jump');if(b){const el=$(b.dataset.target);if(el){const section=el.closest('.section');if(section&&!section.classList.contains('active')){document.querySelector(`[data-tab="${section.id}"]`)?.click();}el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true});el.classList.add('is-invalid');}}});
+document.addEventListener('input',e=>{if(e.target.matches('input,select,textarea')){if(e.target.matches('.numeric-formatted'))e.target.classList.remove('is-invalid');render();}});$('calculate').onclick=render;$('print').onclick=()=>{render();window.print()};$('save').onclick=()=>{const saved=read();saved.cfMonthlyCsv=$('cfMonthlyCsv').value;saved.cfLoanCsv=$('cfLoanCsv').value;saved.cfPresaleCsv=$('cfPresaleCsv').value;saved.cfCapitalCsv=$('cfCapitalCsv').value;saved.cfLandValue=$('cfLandValue').value;saved.cfOwnerAllocatedValue=$('cfOwnerAllocatedValue').value;saved.cfBuilderAllocatedValue=$('cfBuilderAllocatedValue').value;localStorage.setItem('palladiumBuilderProV1',JSON.stringify(saved));alert('اطلاعات پروژه روی همین مرورگر ذخیره شد.')};$('load').onclick=()=>{const s=localStorage.getItem('palladiumBuilderProV1');if(!s){alert('ذخیره‌ای در این مرورگر پیدا نشد.');return}try{const d=JSON.parse(s);ids.forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]});if(d.cfMonthlyCsv!==undefined)$('cfMonthlyCsv').value=d.cfMonthlyCsv;if(d.cfLoanCsv!==undefined)$('cfLoanCsv').value=d.cfLoanCsv;if(d.cfPresaleCsv!==undefined)$('cfPresaleCsv').value=d.cfPresaleCsv;if(d.cfCapitalCsv!==undefined)$('cfCapitalCsv').value=d.cfCapitalCsv;if(d.cfLandValue!==undefined)$('cfLandValue').value=d.cfLandValue;if(d.cfOwnerAllocatedValue!==undefined)$('cfOwnerAllocatedValue').value=d.cfOwnerAllocatedValue;if(d.cfBuilderAllocatedValue!==undefined)$('cfBuilderAllocatedValue').value=d.cfBuilderAllocatedValue;render();alert('اطلاعات بازیابی شد.')}catch(e){alert('فایل ذخیره‌شده قابل بازیابی نیست.')}};$('reset').onclick=()=>{if(!confirm('همه ورودی‌ها پاک شوند؟'))return;$('cfMonthlyCsv').value='';$('cfLoanCsv').value='';$('cfPresaleCsv').value='';$('cfCapitalCsv').value='';$('cfLandValue').value='0';$('cfOwnerAllocatedValue').value='0';$('cfBuilderAllocatedValue').value='0';ids.forEach(id=>{if(['coverage','density','floors','basements','sellableRatio','unitCost','contingency','inflation','duration','loanRate','ownerShare','builderShare','discountRate'].includes(id))return;$(id).value=''});$('costMode').value='unit';$('coverage').value=60;$('density').value=300;$('floors').value=5;$('basements').value=1;$('sellableRatio').value=82;$('unitCost').value=25000000;$('contingency').value=10;$('inflation').value=2;$('duration').value=18;$('loanRate').value=23;$('ownerShare').value=50;$('builderShare').value=50;$('discountRate').value=25;boqRows.innerHTML='';controlRows.innerHTML='';boqRow({desc:'نمونه: بتن سازه‌ای (مقادیر را تکمیل کنید)',unit:'مترمکعب'});$('boqRateDate').value=todayJalali();$('boqRateSource').value='';updateBoq();render()};function gregorianToJalali(gy,gm,gd){const gdm=[0,31,59,90,120,151,181,212,243,273,304,334];let gy2=gm>2?gy+1:gy;let days=355666+365*gy+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)+gd+gdm[gm-1];let jy=-1595+33*Math.floor(days/12053);days%=12053;jy+=4*Math.floor(days/1461);days%=1461;if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365;}let jm=days<186?1+Math.floor(days/31):7+Math.floor((days-186)/30);let jd=1+(days<186?days%31:(days-186)%30);return `${jy}/${String(jm).padStart(2,'0')}/${String(jd).padStart(2,'0')}`;}
+function todayJalali(){const d=new Date();return gregorianToJalali(d.getFullYear(),d.getMonth()+1,d.getDate());}
+function migrateDateToJalali(value){const m=String(value||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?gregorianToJalali(Number(m[1]),Number(m[2]),Number(m[3])):value;}
+function normalizeJalaliInput(el){el.value=normalizeDigits(el.value).replace(/[.\-]/g,'/').replace(/\s/g,'');}
+function isValidJalaliDate(value){const m=normalizeDigits(value).match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m)return false;const mo=Number(m[2]),day=Number(m[3]);return mo>=1&&mo<=12&&day>=1&&day<=(mo<=6?31:mo<=11?30:30);}
+['date','boqRateDate'].forEach(id=>{const el=$(id);el.addEventListener('input',()=>normalizeJalaliInput(el));el.addEventListener('blur',()=>{normalizeJalaliInput(el);const m=el.value.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);el.classList.toggle('is-invalid',!!el.value&&!m);});});
+$('date').value=todayJalali();$('cfCostEnd').value=$('duration').value;$('cfRevenueStart').value=Math.max(1,Math.floor(v('duration')*2/3));$('cfRevenueEnd').value=$('duration').value;
+const themeBtn=$('themeToggle');
+
+// --- BOQ and cost-control module v1.2 ---
+const boqRows=$('boqRows'), controlRows=$('controlRows');
+let boqItems=[];
+const fmtMoney=n=>money(Number.isFinite(n)?n:0);
+const safeText=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function getBoqTotal(){return [...boqRows.children].reduce((sum,row)=>sum+rowEstimate(row),0)}
+function boqRow(item={}) {
+ const d={desc:'',unit:'مترمربع',qty:0,waste:0,rate:0,labor:0,equipment:0,transport:0,budget:0,commit:0,paid:0,...item};
+ const row=document.createElement('tr'); row.className='boq-row';
+ row.innerHTML=`
+ <td data-label="شرح کار"><input class="desc" aria-label="شرح ردیف" value="${safeText(d.desc)}" placeholder="شرح عملیات"></td>
+ <td data-label="واحد"><input class="unit" aria-label="واحد" value="${safeText(d.unit)}"></td>
+ <td data-label="مقدار"><input type="number" min="0" step="any" data-k="qty" value="${d.qty}"></td>
+ <td data-label="پرت ٪"><input type="number" min="0" max="100" step="any" data-k="waste" value="${d.waste}"></td>
+ <td data-label="بهای واحد مصالح (تومان)"><input type="number" min="0" step="any" data-k="rate" value="${d.rate}"></td>
+ <td data-label="دستمزد (تومان)"><input type="number" min="0" step="any" data-k="labor" value="${d.labor}"></td>
+ <td data-label="ماشین‌آلات (تومان)"><input type="number" min="0" step="any" data-k="equipment" value="${d.equipment}"></td>
+ <td data-label="حمل و سایر (تومان)"><input type="number" min="0" step="any" data-k="transport" value="${d.transport}"></td>
+ <td class="row-total" data-label="برآورد ردیف">۰</td><td class="no-print" data-label="عملیات"><button type="button" class="btn remove-row" aria-label="حذف ردیف">×</button></td>`;
+ const control=document.createElement('tr'); control.className='control-row';
+ control.innerHTML=`
+ <td class="control-desc" data-label="شرح کار">${safeText(d.desc)||'بدون شرح'}</td><td class="estimate-cell" data-label="برآورد متره">۰</td>
+ <td data-label="بودجه مصوب"><input type="number" min="0" step="any" data-k="budget" value="${d.budget}"></td>
+ <td data-label="تعهد / قرارداد"><input type="number" min="0" step="any" data-k="commit" value="${d.commit}"></td>
+ <td data-label="پرداخت‌شده"><input type="number" min="0" step="any" data-k="paid" value="${d.paid}"></td>
+ <td class="variance-cell" data-label="انحراف از بودجه">۰</td><td class="commit-balance" data-label="مانده تعهد">۰</td><td class="pay-balance" data-label="مانده بودجه">۰</td>`;
+ row._control=control; control._boq=row;
+ boqRows.appendChild(row);controlRows.appendChild(control);initNumericFormatting(row);initNumericFormatting(control);
+ row.querySelector('.desc').addEventListener('input',()=>{control.querySelector('.control-desc').textContent=row.querySelector('.desc').value||'بدون شرح';});
+ row.querySelector('.remove-row').addEventListener('click',()=>{row.remove();control.remove();updateBoq()});
+ row.addEventListener('input',updateBoq);control.addEventListener('input',updateBoq);
+ updateBoq();
+}
+function rowVal(row,key){const el=row.querySelector(`[data-k="${key}"]`);return Math.max(0,parseNumeric(el?.value))}
+function rowEstimate(row){const q=rowVal(row,'qty')*(1+Math.min(100,rowVal(row,'waste'))/100);return q*rowVal(row,'rate')+rowVal(row,'labor')+rowVal(row,'equipment')+rowVal(row,'transport')}
+function updateBoq(){
+ let estimate=0,budget=0,commit=0,paid=0,count=0,overBudget=0,negativeBalance=0;
+ [...boqRows.children].forEach(row=>{
+  const c=row._control;if(!c)return;const e=rowEstimate(row);estimate+=e;count++;
+  row.querySelector('.row-total').textContent=fmtMoney(e);
+  c.querySelector('.control-desc').textContent=row.querySelector('.desc').value||'بدون شرح';
+  c.querySelector('.estimate-cell').textContent=fmtMoney(e);
+  const b=rowVal(c,'budget'),co=rowVal(c,'commit'),pa=rowVal(c,'paid'),variance=e-b,cb=co-pa,pb=b-pa;
+  budget+=b;commit+=co;paid+=pa;overBudget+=variance;
+  if(cb<0||pb<0)negativeBalance++;
+  c.querySelector('.variance-cell').textContent=fmtMoney(variance);
+  c.querySelector('.commit-balance').textContent=fmtMoney(cb);
+  c.querySelector('.pay-balance').textContent=fmtMoney(pb);
+  c.querySelector('.variance-cell').className='variance-cell '+(variance>0?'negative':variance<0?'positive':'');
+ });
+ $('boqEstimate').textContent=fmtMoney(estimate);$('boqCount').textContent=num(count);
+ $('budgetTotal').textContent=fmtMoney(budget);$('commitTotal').textContent=fmtMoney(commit);$('paidTotal').textContent=fmtMoney(paid);$('varianceTotal').textContent=fmtMoney(overBudget);
+ const msgs=[];const issues=[];
+ [...boqRows.children].forEach((row,index)=>{const c=row._control;if(!c)return;[...row.querySelectorAll('input'),...c.querySelectorAll('input')].forEach(x=>x.classList.remove('is-invalid'));[...row.querySelectorAll('input.numeric-formatted'),...c.querySelectorAll('input.numeric-formatted')].forEach(el=>{const raw=normalizeDigits(el.value).replace(/[٬,\s]/g,'').replace(/٫/g,'.');const n=Number(raw),min=el.getAttribute('min'),max=el.getAttribute('max');if(raw!==''&&(!Number.isFinite(n)||(min!==null&&n<Number(min))||(max!==null&&n>Number(max)))){el.classList.add('is-invalid');issues.push({el,msg:`ردیف ${index+1}: مقدار واردشده در یکی از خانه‌های عددی نامعتبر یا خارج از محدوده است.`});}});const desc=row.querySelector('.desc'),qty=row.querySelector('[data-k="qty"]'),rate=row.querySelector('[data-k="rate"]'),waste=row.querySelector('[data-k="waste"]');const any=[...row.querySelectorAll('input')].some(x=>x.value.trim()!==''&&x!==desc&&x!==row.querySelector('.unit'))||desc.value.trim()!=='';
+ if(any&& !desc.value.trim())issues.push({el:desc,msg:`ردیف ${index+1}: شرح کار وارد نشده است.`});
+ if(any&&parseNumeric(qty.value)<=0){qty.classList.add('is-invalid');issues.push({el:qty,msg:`ردیف ${index+1}: مقدار باید بیشتر از صفر باشد.`});}
+ if(any&&parseNumeric(rate.value)<=0){rate.classList.add('is-invalid');issues.push({el:rate,msg:`ردیف ${index+1}: بهای واحد مصالح باید بیشتر از صفر باشد.`});}
+ if(parseNumeric(waste.value)>100){waste.classList.add('is-invalid');issues.push({el:waste,msg:`ردیف ${index+1}: درصد پرت نمی‌تواند بیش از ۱۰۰ باشد.`});}
+ const budget=parseNumeric(c.querySelector('[data-k="budget"]').value),commit=parseNumeric(c.querySelector('[data-k="commit"]').value),paid=parseNumeric(c.querySelector('[data-k="paid"]').value);
+ if(paid>commit&&commit>0){const el=c.querySelector('[data-k="paid"]');el.classList.add('is-invalid');issues.push({el,msg:`ردیف ${index+1}: پرداخت‌شده از تعهد/قرارداد بیشتر است.`});}
+ if(paid>budget&&budget>0){const el=c.querySelector('[data-k="paid"]');el.classList.add('is-invalid');issues.push({el,msg:`ردیف ${index+1}: پرداخت‌شده از بودجه مصوب بیشتر است.`});}
+ });
+ const hasPricedRows=[...boqRows.children].some(row=>parseNumeric(row.querySelector('[data-k="qty"]').value)>0||parseNumeric(row.querySelector('[data-k="rate"]').value)>0);if(hasPricedRows&&!isValidJalaliDate($('boqRateDate').value)){$('boqRateDate').classList.add('is-invalid');issues.push({el:$('boqRateDate'),msg:'تاریخ مبنای نرخ‌ها را به‌صورت تاریخ معتبر هجری شمسی وارد کنید.'});}const panel=$('boqValidationPanel');if(issues.length){panel.hidden=false;panel.innerHTML='<strong>موارد نیازمند اصلاح ('+issues.length+')</strong><ul>'+issues.map((it,i)=>`<li><button type="button" data-issue="${i}">${safeText(it.msg)}</button></li>`).join('')+'</ul>';panel.querySelectorAll('[data-issue]').forEach(btn=>btn.addEventListener('click',()=>{const el=issues[Number(btn.dataset.issue)]?.el;if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true});el.classList.add('is-invalid')}}));}else{panel.hidden=true;panel.innerHTML='';}
+ if(!count)msgs.push('هنوز ردیفی ثبت نشده است.');
+ if(count&&estimate===0)msgs.push('جمع برآورد صفر است؛ مقدار و نرخ ردیف‌ها را بررسی کنید.');
+ if(overBudget>0)msgs.push('برآورد متره از بودجه مصوب بیشتر است؛ بازنگری بودجه یا مقادیر لازم است.');
+ if(overBudget<0)msgs.push('برآورد متره کمتر از بودجه مصوب است؛ کفایت و پوشش بودجه کنترل شود.');
+ if(negativeBalance)msgs.push('در یک یا چند ردیف، پرداخت از تعهد یا بودجه مصوب بیشتر است؛ اطلاعات را کنترل کنید.');
+ if(!msgs.length)msgs.push('انحراف منفی یا مثبت معناداری نسبت به بودجه ثبت نشده است؛ این نتیجه صرفاً بر اساس داده‌های واردشده است.');
+ $('boqWarnings').textContent=msgs.join(' ');
+}
+function serializeBoq(){return [...boqRows.children].map(row=>{const c=row._control;return {desc:row.querySelector('.desc').value,unit:row.querySelector('.unit').value,qty:rowVal(row,'qty'),waste:rowVal(row,'waste'),rate:rowVal(row,'rate'),labor:rowVal(row,'labor'),equipment:rowVal(row,'equipment'),transport:rowVal(row,'transport'),budget:rowVal(c,'budget'),commit:rowVal(c,'commit'),paid:rowVal(c,'paid')}})}
+$('addBoq').addEventListener('click',()=>boqRow());
+$('addBoqTemplate').addEventListener('click',()=>{
+ const templates=[['عملیات خاکی و گودبرداری','مترمکعب'],['بتن مگر','مترمکعب'],['بتن سازه‌ای','مترمکعب'],['آرماتوربندی','کیلوگرم'],['قالب‌بندی','مترمربع'],['اسکلت فلزی / اتصالات','کیلوگرم'],['دیوارچینی','مترمربع'],['عایق‌کاری','مترمربع'],['لوله‌کشی مکانیکی','مترطول'],['سیم‌کشی برق','مترمربع'],['اندود و گچ‌کاری','مترمربع'],['کف‌سازی و سرامیک','مترمربع'],['درب و پنجره','مترمربع'],['نما','مترمربع'],['آسانسور و تجهیزات','دستگاه']];
+ templates.forEach(([desc,unit])=>boqRow({desc,unit}));
+});
+$('clearBoq').addEventListener('click',()=>{if(!confirm('تمام ردیف‌های متره و کنترل هزینه پاک شود؟'))return;boqRows.innerHTML='';controlRows.innerHTML='';updateBoq()});
+$('boqRateDate').value=todayJalali();
+boqRow({desc:'نمونه: بتن سازه‌ای (مقادیر را تکمیل کنید)',unit:'مترمکعب'});
+// Extend project save/restore to include BOQ rows and rate metadata.
+const oldSave=$('save').onclick,oldLoad=$('load').onclick;
+$('save').onclick=()=>{try{localStorage.setItem('palladiumBuilderProV1',JSON.stringify({...read(),__boq:serializeBoq(),__boqRateDate:$('boqRateDate').value,__boqRateSource:$('boqRateSource').value}));alert('اطلاعات پروژه و جدول متره روی همین مرورگر ذخیره شد.')}catch(e){alert('ذخیره‌سازی در این مرورگر در دسترس نیست یا فضای کافی ندارد؛ از گزارش چاپی و خروجی پشتیبان استفاده کنید.')}};
+$('load').onclick=()=>{try{const s=localStorage.getItem('palladiumBuilderProV1');if(!s){alert('ذخیره‌ای در این مرورگر پیدا نشد.');return}const d=JSON.parse(s);ids.forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]});$('date').value=migrateDateToJalali($('date').value);boqRows.innerHTML='';controlRows.innerHTML='';(d.__boq||[]).forEach(boqRow);$('boqRateDate').value=migrateDateToJalali(d.__boqRateDate||'');$('boqRateSource').value=d.__boqRateSource||'';render();updateBoq();alert('اطلاعات پروژه و جدول متره بازیابی شد.')}catch(e){alert('ذخیره‌سازی در دسترس نیست یا اطلاعات ذخیره‌شده قابل بازیابی نیست.')}};
+render();updateBoq();
+
+})();
+</script></body></html>
